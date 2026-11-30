@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { fazerPublicacao } from "../api";
+import { fazerPublicacao } from "../../api";
 import { IoClose } from "react-icons/io5";
 import "./ModalPublicacao.css";
 
@@ -82,10 +82,10 @@ function ModalPublicacao({
 
         if (carregando) return;
 
-        // Imagem ou vídeo é obrigatório.
-        if (!imagem) {
+        // Exige pelo menos texto ou mídia.
+        if (!imagem && !legenda.trim()) {
             setMensagem(
-                "Selecione uma imagem ou vídeo para publicar."
+                "Escreva algo ou selecione uma imagem ou vídeo."
             );
             return;
         }
@@ -98,11 +98,13 @@ function ModalPublicacao({
 
         const dadosPublicacao = new FormData();
 
-        // Envia obrigatoriamente a mídia.
-        dadosPublicacao.append("imagem", imagem);
-        dadosPublicacao.append("tipo_midia", tipoMidia);
+        // Envia mídia somente se houver arquivo.
+        if (imagem) {
+            dadosPublicacao.append("imagem", imagem);
+            dadosPublicacao.append("tipo_midia", tipoMidia);
+        }
 
-        // Legenda continua opcional.
+        // Legenda e comunidade.
         dadosPublicacao.append("legenda", legenda.trim());
         dadosPublicacao.append("comunidade", comunidade);
 
@@ -170,7 +172,6 @@ function ModalPublicacao({
 
                     <label htmlFor="imagem">
                         Imagem ou vídeo da publicação
-                        <span> (obrigatório)</span>
                     </label>
 
                     <input
@@ -179,7 +180,6 @@ function ModalPublicacao({
                         accept="image/*,video/mp4,video/webm,video/quicktime,video/ogg"
                         onChange={handleImagem}
                         disabled={carregando}
-                        required
                     />
 
                     {/* Informações do arquivo selecionado */}
@@ -210,7 +210,6 @@ function ModalPublicacao({
 
                     <label htmlFor="legenda">
                         Legenda
-                        <span> (opcional)</span>
                     </label>
 
                     <textarea

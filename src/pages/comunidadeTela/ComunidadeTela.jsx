@@ -12,7 +12,7 @@ import { FaHome } from "react-icons/fa";
 
 import Publicacao from "../../components/PublicaçãoComponente/Publicacao";
 import ModalApagarPublicacao from "../../modals/Publicacoes/ModalApagarPublicacao";
-import ModalPublicacao from "../../modals/modalPublicacao";
+import ModalPublicacao from "../../modals/Publicacoes/modalPublicacao";
 
 import "./ComunidadeTela.css";
 
