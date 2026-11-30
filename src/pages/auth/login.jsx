@@ -26,7 +26,7 @@ function Login() {
         } catch (e) {
             const erro =
                 e.response?.data?.erro ||
-                "Não foi possível conectar à API";
+                "Não foi possível conectar ao servidor";
 
             setMensagem(erro);
         }
