@@ -47,9 +47,7 @@
     font-family: Inter, Arial, sans-serif;
 }
 
-/* =========================================
-   MODO CLARO
-========================================= */
+/*MODO CLARO*/
 
 :root[data-theme="light"] .albuns-avaliados {
     --albuns-fundo: #f5f5f5;
@@ -86,7 +84,7 @@
 
     --albuns-vazio-texto: #777;
 
-    /* BOTÃO HOME - TEMA CLARO */
+
     --albuns-home-fundo: #ffffff;
     --albuns-home-texto: #333333;
     --albuns-home-borda: #dedede;
@@ -95,9 +93,7 @@
     --albuns-home-sombra-hover: rgba(0, 0, 0, 0.16);
 }
 
-/* =========================================
-   BOTÃO FLUTUANTE HOME
-========================================= */
+/*BOTÃO FLUTUANTE HOME */
 
 .albuns-avaliados .botao-home-albuns {
     position: fixed;
@@ -154,9 +150,7 @@
     flex-shrink: 0;
 }
 
-/* =========================================
-   CABEÇALHO
-========================================= */
+/*CABEÇALHO*/
 
 .albuns-cabecalho {
     margin-bottom: 30px;
@@ -173,9 +167,7 @@
     color: var(--albuns-texto-secundario);
 }
 
-/* =========================================
-   SEÇÕES
-========================================= */
+/* SEÇÕES*/
 
 .albuns-secao {
     margin-bottom: 40px;
@@ -188,9 +180,7 @@
     color: var(--albuns-texto);
 }
 
-/* =========================================
-   PESQUISA
-========================================= */
+/*PESQUISA*/
 
 .albuns-form-pesquisa {
     display: flex;
@@ -219,9 +209,7 @@
     border-color: #888;
 }
 
-/* =========================================
-   BOTÕES
-========================================= */
+/*BOTÕES*/
 
 .albuns-avaliados button {
     padding: 11px 14px;
@@ -246,9 +234,7 @@
     opacity: 0.5;
 }
 
-/* =========================================
-   GRADE DE ÁLBUNS
-========================================= */
+/*GRADE DE ÁLBUNS*/
 
 .albuns-grade {
     display: grid;
@@ -256,9 +242,7 @@
     gap: 20px;
 }
 
-/* =========================================
-   CARD DE ÁLBUM
-========================================= */
+/*CARD DE ÁLBUM*/
 
 .album-card {
     min-width: 0;
@@ -302,9 +286,7 @@
     font-size: 14px;
 }
 
-/* =========================================
-   FORMULÁRIO DE AVALIAÇÃO
-========================================= */
+/*FORMULÁRIO DE AVALIAÇÃO*/
 
 .album-form-nota {
     display: flex;
@@ -341,9 +323,7 @@
     margin-top: 10px;
 }
 
-/* =========================================
-   BOTÃO REMOVER ÁLBUM
-========================================= */
+/*BOTÃO REMOVER ÁLBUM*/
 
 .albuns-avaliados .album-botao-remover {
     background: var(--albuns-botao-remover);
@@ -355,9 +335,7 @@
     background: var(--albuns-botao-remover-hover);
 }
 
-/* =========================================
-   MENSAGENS
-========================================= */
+/*MENSAGENS*/
 
 .albuns-mensagem {
     margin-bottom: 20px;
@@ -379,9 +357,7 @@
     color: var(--albuns-vazio-texto);
 }
 
-/* =========================================
-   MODAL
-========================================= */
+/*MODAL*/
 
 .modal-fundo {
     position: fixed;
@@ -441,9 +417,7 @@
     color: var(--albuns-botao-texto);
 }
 
-/* =========================================
-   RESPONSIVIDADE
-========================================= */
+/*RESPONSIVIDADE*/
 
 @media (max-width: 900px) {
     .albuns-avaliados .botao-home-albuns {
@@ -495,9 +469,7 @@
     }
 }
 
-/* =========================================
-   REDUZIR ANIMAÇÕES
-========================================= */
+/*REDUZIR ANIMAÇÕES*/
 
 @media (prefers-reduced-motion: reduce) {
     .albuns-avaliados .botao-home-albuns,

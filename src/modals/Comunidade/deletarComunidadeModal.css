@@ -1,8 +1,4 @@
 
-/* ============================= */
-/* MODAL DARK MODE */
-/* ============================= */
-
 .yrplace-deletar-dialog .MuiPaper-root {
     background: #1a1a1a;
     color: #f5f5f5;
@@ -107,11 +103,6 @@
     background: #572d2d;
     color: #999;
 }
-
-
-/* ============================= */
-/* MODAL WHITE MODE */
-/* ============================= */
 
 :root[data-theme="light"] .yrplace-deletar-dialog .MuiPaper-root {
     background: #ffffff;

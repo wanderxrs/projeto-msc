@@ -1,9 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
-/* ================================
-   VARIÁVEIS DE TEMA
-================================ */
-
 :root {
     --perfil-texto: #f5f5f5;
     --perfil-texto-secundario: #aaa;
@@ -43,9 +39,7 @@
     --perfil-home-borda: #383838;
 }
 
-/* ================================
-   TEMA CLARO
-================================ */
+/*TEMA CLARO*/
 
 :root[data-theme="light"] {
     --perfil-texto: #1f1f1f;
@@ -86,9 +80,7 @@
     --perfil-home-borda: #dedede;
 }
 
-/* ================================
-   CONFIGURAÇÕES GERAIS
-================================ */
+/*CONFIGURAÇÕES GERAIS*/
 
 .perfil-page {
     min-height: 100vh;
@@ -101,9 +93,7 @@
     box-sizing: border-box;
 }
 
-/* ================================
-   CABEÇALHO DO PERFIL
-================================ */
+/*CABEÇALHO DO PERFIL*/
 
 .perfil-header {
     position: relative;
@@ -181,9 +171,7 @@
     overflow-wrap: anywhere;
 }
 
-/* ================================
-   ESTATÍSTICAS
-================================ */
+/*ESTATÍSTICAS*/
 
 .perfil-estatisticas {
     display: flex;
@@ -257,9 +245,7 @@
     background: var(--perfil-fundo-hover);
 }
 
-/* ================================
-   ABAS DO PERFIL
-================================ */
+/*ABAS DO PERFIL*/
 
 .perfil-abas {
     display: flex;
@@ -299,9 +285,7 @@
     border-bottom-color: var(--perfil-roxo-ativo);
 }
 
-/* ================================
-   PUBLICAÇÕES
-================================ */
+/*PUBLICAÇÕES*/
 
 .perfil-publicacoes {
     display: flex;
@@ -346,9 +330,7 @@
     font-size: 13px;
 }
 
-/* ================================
-   COMUNIDADES
-================================ */
+/*COMUNIDADES*/
 
 .perfil-comunidades-lista {
     display: flex;
@@ -459,9 +441,7 @@
     overflow-wrap: anywhere;
 }
 
-/* ================================
-   ÁLBUNS AVALIADOS
-================================ */
+/*ÁLBUNS AVALIADOS*/
 
 .perfil-avaliacoes h2 {
     margin-bottom: 18px;
@@ -563,9 +543,7 @@
     font-weight: 600;
 }
 
-/* ================================
-   RESPONSIVIDADE
-================================ */
+/*RESPONSIVIDADE*/
 
 @media (max-width: 768px) {
     .perfil-page {
@@ -696,9 +674,7 @@
     }
 }
 
-/* ================================
-   BOTÃO FLUTUANTE VOLTAR PARA HOME
-================================ */
+/*BOTÃO FLUTUANTE VOLTAR PARA HOME*/
 
 .botao-voltar-home {
     position: fixed;

@@ -1,9 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
-/* =========================================
-   CONFIGURAÇÕES DE TEMA
-========================================= */
-
 :root,
 :root[data-theme="dark"] {
     --filtro-modal-bg: #1a1a1ab7;
@@ -26,8 +22,6 @@
     --filtro-efeito-hover: rgba(255, 255, 255, 0.25);
 }
 
-/* WHITE MODE */
-
 :root[data-theme="light"] {
     --filtro-modal-bg: rgba(255, 255, 255, 0.95);
     --filtro-modal-texto: #202020;
@@ -49,9 +43,7 @@
     --filtro-efeito-hover: rgba(0, 0, 0, 0.08);
 }
 
-/* =========================================
-   OVERLAY
-========================================= */
+/*OVERLAY*/
 
 .modal-filtro-overlay {
     position: fixed;
@@ -68,9 +60,7 @@
     z-index: 1000;
 }
 
-/* =========================================
-   MODAL
-========================================= */
+/*MODAL*/
 
 .modal-filtro {
     width: 360px;
@@ -96,9 +86,7 @@
     font-family: 'Inter', sans-serif;
 }
 
-/* =========================================
-   TÍTULO
-========================================= */
+/*TÍTULO*/
 
 .modal-filtro h2 {
     margin: 0 0 20px;
@@ -110,9 +98,7 @@
     text-align: center;
 }
 
-/* =========================================
-   LISTA DE GÊNEROS
-========================================= */
+/*LISTA DE GÊNEROS*/
 
 .lista-generos {
     display: grid;
@@ -120,9 +106,7 @@
     gap: 10px;
 }
 
-/* =========================================
-   BOTÕES DE GÊNERO
-========================================= */
+/*BOTÕES DE GÊNERO*/
 
 .botao-genero {
     height: 40px;
@@ -157,9 +141,7 @@
     transform: scale(0.97);
 }
 
-/* =========================================
-   BOTÃO CANCELAR
-========================================= */
+/* CANCELAR*/
 
 .botao-cancelar {
     display: block;
@@ -224,9 +206,7 @@
     background-color: var(--filtro-cancelar-hover-bg);
 }
 
-/* =========================================
-   RESPONSIVIDADE
-========================================= */
+/*RESPONSIVIDADE*/
 
 @media (max-width: 400px) {
     .modal-filtro {

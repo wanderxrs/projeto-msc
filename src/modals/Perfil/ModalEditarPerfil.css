@@ -1,9 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
-/* =========================================
-   CONFIGURAÇÕES DE TEMA
-========================================= */
-
 :root,
 :root[data-theme="dark"] {
     --editar-modal-bg: rgba(26, 26, 26, 0.92);
@@ -59,10 +55,6 @@
     --editar-scrollbar: #444444;
 }
 
-/* =========================================
-   WHITE MODE
-========================================= */
-
 :root[data-theme="light"] {
     --editar-modal-bg: rgba(255, 255, 255, 0.96);
     --editar-modal-texto: #333333;
@@ -117,9 +109,7 @@
     --editar-scrollbar: #cccccc;
 }
 
-/* =========================================
-   OVERLAY
-========================================= */
+/*OVERLAY*/
 
 .modal-editar-overlay {
     position: fixed;
@@ -142,9 +132,7 @@
     font-family: 'Inter', sans-serif;
 }
 
-/* =========================================
-   MODAL
-========================================= */
+/*MODAL*/
 
 .modal-editar-perfil {
     width: 100%;
@@ -177,9 +165,7 @@
     box-sizing: border-box;
 }
 
-/* =========================================
-   CABEÇALHO
-========================================= */
+/*CABEÇALHO*/
 
 .modal-editar-cabecalho {
     display: flex;
@@ -201,9 +187,7 @@
     letter-spacing: -0.5px;
 }
 
-/* =========================================
-   BOTÃO FECHAR
-========================================= */
+/*BOTÃO FECHAR*/
 
 .modal-editar-fechar {
     display: flex;
@@ -238,9 +222,7 @@
     background-color: var(--editar-fechar-hover-bg);
 }
 
-/* =========================================
-   CAMPO DA CAPA
-========================================= */
+/*CAMPO DA CAPA*/
 
 .campo-capa {
     position: relative;
@@ -269,9 +251,7 @@
     line-height: 1.5;
 }
 
-/* =========================================
-   BOTÕES DE IMAGEM
-========================================= */
+/*BOTÕES DE IMAGEM*/
 
 .botao-imagem {
     display: inline-flex;
@@ -313,9 +293,7 @@
     bottom: 12px;
 }
 
-/* =========================================
-   FOTO DE PERFIL
-========================================= */
+/*FOTO DE PERFIL*/
 
 .campo-foto-perfil {
     display: flex;
@@ -341,9 +319,7 @@
     object-fit: cover;
 }
 
-/* =========================================
-   CAMPO DO NOME
-========================================= */
+/*CAMPO DO NOME*/
 
 .campo-nome-perfil {
     display: flex;
@@ -397,9 +373,7 @@
     opacity: 1;
 }
 
-/* =========================================
-   MENSAGEM DE ERRO
-========================================= */
+/*MENSAGEM DE ERRO*/
 
 .erro-editar-perfil {
     margin: 0 0 16px;
@@ -411,9 +385,7 @@
     line-height: 1.6;
 }
 
-/* =========================================
-   AÇÕES
-========================================= */
+/*AÇÕES*/
 
 .modal-editar-acoes {
     display: flex;
@@ -443,9 +415,7 @@
         color 0.3s ease;
 }
 
-/* =========================================
-   BOTÃO CANCELAR
-========================================= */
+/*BOTÃO CANCELAR*/
 
 .botao-cancelar-edicao {
     border: 2px solid var(--editar-cancelar-borda);
@@ -459,9 +429,7 @@
     background-color: var(--editar-cancelar-hover-bg);
 }
 
-/* =========================================
-   BOTÃO SALVAR
-========================================= */
+/*BOTÃO SALVAR*/
 
 .botao-salvar-edicao {
     border: 2px solid var(--editar-salvar-borda);
@@ -475,9 +443,7 @@
     background-color: var(--editar-salvar-hover-bg);
 }
 
-/* =========================================
-   BOTÕES DESABILITADOS
-========================================= */
+/*BOTÕES DESABILITADOS*/
 
 .modal-editar-acoes button:disabled,
 .modal-editar-fechar:disabled {
@@ -485,9 +451,7 @@
     cursor: not-allowed;
 }
 
-/* =========================================
-   SCROLLBAR
-========================================= */
+/*SCROLLBAR*/
 
 .modal-editar-perfil::-webkit-scrollbar {
     width: 6px;
@@ -502,9 +466,7 @@
     background-color: var(--editar-scrollbar);
 }
 
-/* =========================================
-   RESPONSIVIDADE
-========================================= */
+/*RESPONSIVIDADE*/
 
 @media (max-width: 480px) {
     .modal-editar-overlay {

@@ -1,10 +1,6 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
-/* ========================================
-   VARIÁVEIS DE TEMA
-======================================== */
-
 .letras-publicas {
     --letras-texto: #f5f5f5;
     --letras-texto-secundario: #aaa;
@@ -48,10 +44,6 @@
     box-sizing: border-box;
 }
 
-/* ========================================
-   TEMA CLARO
-======================================== */
-
 :root[data-theme="light"] .letras-publicas {
     --letras-texto: #1f1f1f;
     --letras-texto-secundario: #737373;
@@ -84,15 +76,11 @@
     --letras-home-sombra-hover: rgba(0, 0, 0, 0.16);
 }
 
-/* BOX SIZING */
-
 .letras-publicas * {
     box-sizing: border-box;
 }
 
-/* ========================================
-   BOTÃO FLUTUANTE HOME
-======================================== */
+/* BOTÃO FLUTUANTE HOME*/
 
 .botao-home-letras {
     position: fixed;
@@ -147,9 +135,7 @@
     height: 23px;
 }
 
-/* ========================================
-   CABEÇALHO
-======================================== */
+/*CABEÇALHO */
 
 .cabecalho-letras {
     display: flex;
@@ -173,9 +159,7 @@
     line-height: 1.6;
 }
 
-/* ========================================
-   BOTÃO MINHAS COMPOSIÇÕES
-======================================== */
+/* BOTÃO MINHAS COMPOSIÇÕES*/
 
 .letras-publicas .botao-minhas-composicoes {
     display: flex;
@@ -211,9 +195,7 @@
     transform: translateY(-1px);
 }
 
-/* ========================================
-   BARRA DE PESQUISA
-======================================== */
+/*BARRA DE PESQUISA */
 
 .pesquisa-letras {
     display: flex;
@@ -282,9 +264,7 @@
     color: var(--letras-acento);
 }
 
-/* ========================================
-   LISTA DE LETRAS
-======================================== */
+/*LISTA DE LETRAS */
 
 .lista-letras-publicas {
     display: grid;
@@ -295,9 +275,7 @@
     align-items: start;
 }
 
-/* ========================================
-   CARD DE CADA LETRA
-======================================== */
+/*CARD DE CADA LETRA*/
 
 .card-letra-publica {
     min-width: 0;
@@ -314,9 +292,7 @@
     border-color: var(--letras-borda-hover);
 }
 
-/* ========================================
-   AUTOR CLICÁVEL
-======================================== */
+/*AUTOR CLICÁVEL*/
 
 .card-letra-publica .autor-letra-publica {
     display: flex;
@@ -356,9 +332,7 @@
     opacity: 1;
 }
 
-/* ========================================
-   FOTO DO AUTOR
-======================================== */
+/*FOTO DO AUTOR*/
 
 .foto-autor-letra {
     width: 45px;
@@ -383,9 +357,7 @@
     font-weight: bold;
 }
 
-/* ========================================
-   DADOS DO AUTOR
-======================================== */
+/*DADOS DO AUTOR*/
 
 .dados-autor-letra {
     display: flex;
@@ -406,9 +378,7 @@
     font-size: 12px;
 }
 
-/* ========================================
-   TÍTULO DA MÚSICA
-======================================== */
+/*TÍTULO DA MÚSICA*/
 
 .card-letra-publica h2 {
     margin: 0 0 8px;
@@ -420,9 +390,7 @@
     overflow-wrap: anywhere;
 }
 
-/* ========================================
-   ESTILO MUSICAL
-======================================== */
+/*ESTILO MUSICAL*/
 
 .estilo-letra-publica {
     margin: 0 0 14px;
@@ -431,9 +399,7 @@
     font-size: 12px;
 }
 
-/* ========================================
-   BOTÃO VER / OCULTAR LETRA
-======================================== */
+/*BOTÃO VER / OCULTAR LETRA */
 
 .card-letra-publica > button:not(.autor-letra-publica) {
     padding: 8px 12px;
@@ -457,9 +423,7 @@
     color: var(--letras-texto);
 }
 
-/* ========================================
-   LETRA COMPLETA
-======================================== */
+/*LETRA COMPLETA*/
 
 .conteudo-letra-publica {
     max-height: 280px;
@@ -495,9 +459,7 @@
     background: var(--letras-fundo-card);
 }
 
-/* ========================================
-   MENSAGENS
-======================================== */
+/*MENSAGENS*/
 
 .erro-letras,
 .vazio-letras {
@@ -519,9 +481,7 @@
     color: var(--letras-texto-secundario);
 }
 
-/* ========================================
-   TABLETS
-======================================== */
+/*TABLETS*/
 
 @media (max-width: 900px) {
     .lista-letras-publicas {
@@ -529,9 +489,7 @@
     }
 }
 
-/* ========================================
-   CELULARES
-======================================== */
+/*CELULARES*/
 
 @media (max-width: 600px) {
     .letras-publicas {
@@ -591,8 +549,7 @@
 }
 
 /* ========================================
-   REDUZIR ANIMAÇÕES
-======================================== */
+   REDUZIR ANIMAÇÕES */
 
 @media (prefers-reduced-motion: reduce) {
     .card-letra-publica,

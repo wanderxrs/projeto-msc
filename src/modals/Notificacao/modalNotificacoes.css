@@ -1,10 +1,6 @@
  
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
-/* ========================================
-   VARIÁVEIS DE TEMA
-======================================== */
-
 :root {
     --notif-texto: #f5f5f5;
     --notif-texto-secundario: #aaa;
@@ -25,9 +21,6 @@
     --notif-sombra: rgba(0, 0, 0, 0.35);
 }
 
-/* ========================================
-   TEMA CLARO
-======================================== */
 
 :root[data-theme="light"] {
     --notif-texto: #1f1f1f;
@@ -49,9 +42,7 @@
     --notif-sombra: rgba(0, 0, 0, 0.15);
 }
 
-/* ========================================
-   OVERLAY
-======================================== */
+/*OVERLAY*/
 
 .notificacoes-overlay {
     position: fixed;
@@ -77,9 +68,7 @@
     animation: aparecerOverlay 0.2s ease;
 }
 
-/* ========================================
-   MODAL
-======================================== */
+/*MODAL*/
 
 .modal-notificacoes {
     position: relative;
@@ -106,9 +95,7 @@
     animation: aparecerModal 0.25s ease;
 }
 
-/* ========================================
-   CABEÇALHO
-======================================== */
+/*CABEÇALHO*/
 
 .notificacoes-cabecalho {
     display: flex;
@@ -143,9 +130,7 @@
     font-size: 20px;
 }
 
-/* ========================================
-   BOTÃO FECHAR
-======================================== */
+/*BOTÃO FECHAR*/
 
 .fechar-notificacoes {
     display: flex;
@@ -180,9 +165,7 @@
     outline-offset: 2px;
 }
 
-/* ========================================
-   CONTEÚDO
-======================================== */
+/*CONTEÚDO*/
 
 .notificacoes-conteudo {
     min-height: 0;
@@ -196,7 +179,6 @@
     background: var(--notif-fundo-modal);
 }
 
-/* BARRA DE ROLAGEM */
 
 .notificacoes-conteudo::-webkit-scrollbar {
     width: 6px;
@@ -215,9 +197,6 @@
     background: var(--notif-texto-fraco);
 }
 
-/* ========================================
-   CARREGAMENTO / ERRO / ESTADO VAZIO
-======================================== */
 
 .notificacoes-vazias {
     min-height: 260px;
@@ -258,9 +237,7 @@
     margin: 0;
 }
 
-/* ========================================
-   LISTA DE NOTIFICAÇÕES
-======================================== */
+/*LISTA DE NOTIFICAÇÕES*/
 
 .lista-notificacoes {
     display: flex;
@@ -294,9 +271,7 @@
     border-color: var(--notif-borda-hover);
 }
 
-/* ========================================
-   FOTO DO USUÁRIO
-======================================== */
+/*FOTO DO USUÁRIO*/
 
 .notificacao-foto {
     flex-shrink: 0;
@@ -324,9 +299,7 @@
     font-weight: 700;
 }
 
-/* ========================================
-   TEXTO DA NOTIFICAÇÃO
-======================================== */
+/*TEXTO DA NOTIFICAÇÃO*/
 
 .notificacao-texto {
     flex: 1;
@@ -371,9 +344,7 @@
     overflow-wrap: anywhere;
 }
 
-/* ========================================
-   ÍCONE DA NOTIFICAÇÃO
-======================================== */
+/*ÍCONE DA NOTIFICAÇÃO*/
 
 .notificacao-icone {
     display: flex;
@@ -386,9 +357,7 @@
     font-size: 17px;
 }
 
-/* ========================================
-   ANIMAÇÕES
-======================================== */
+/*ANIMAÇÕES*/
 
 @keyframes aparecerOverlay {
     from {
@@ -412,9 +381,7 @@
     }
 }
 
-/* ========================================
-   RESPONSIVIDADE
-======================================== */
+/*RESPONSIVIDADE*/
 
 @media (max-width: 600px) {
     .notificacoes-overlay {

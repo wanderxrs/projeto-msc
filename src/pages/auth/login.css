@@ -180,8 +180,6 @@
     }
 }
 
-
-/* Ajustes para a tela de cadastro */
 .login-card:has(#submit-registro) {
     max-width: 520px;
 }

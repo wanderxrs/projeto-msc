@@ -339,12 +339,6 @@
     }
 }
 
-
-/* ========================================
-   MODO ESCURO
-   Adapta ao tema do Yrplace
-======================================== */
-
 body.dark .modal-publicacao,
 body.dark-theme .modal-publicacao,
 html[data-theme="dark"] .modal-publicacao,

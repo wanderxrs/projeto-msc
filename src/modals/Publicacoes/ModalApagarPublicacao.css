@@ -116,10 +116,6 @@
     background-color: #990808 !important;
 }
 
-/* =========================================
-   MODO ESCURO
-========================================= */
-
 [data-theme="dark"] .modal-apagar,
 :root:not([data-theme="light"]) .modal-apagar {
     --modal-apagar-bg: #0c0c0cd8;
@@ -132,10 +128,6 @@
     --modal-apagar-cancel-text: #ffffff;
     --modal-apagar-cancel-hover: #555555;
 }
-
-/* =========================================
-   MODO BRANCO
-========================================= */
 
 [data-theme="light"] .modal-apagar {
     --modal-apagar-bg: #ffffff;
