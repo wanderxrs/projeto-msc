@@ -1,7 +1,4 @@
-
-/* ========================================
-   VARIÁVEIS DE TEMA
-======================================== */
+/* Variáveis de tema */
 
 :root {
     --logout-fundo-modal: #1a1a1a;
@@ -14,7 +11,7 @@
     --logout-sombra: 0 12px 40px rgba(0, 0, 0, 0.35);
 }
 
-/* MODO CLARO */
+/* Tema claro */
 :root[data-theme="light"] {
     --logout-fundo-modal: #ffffff;
     --logout-texto: #222222;
@@ -26,9 +23,7 @@
     --logout-sombra: 0 12px 40px rgba(0, 0, 0, 0.15);
 }
 
-/* ========================================
-   FUNDO DO MODAL
-======================================== */
+/* Fundo do modal */
 
 .logout-overlay {
     position: fixed;
@@ -53,9 +48,7 @@
     isolation: isolate;
 }
 
-/* ========================================
-   CONTAINER DO MODAL
-======================================== */
+/* Container do modal */
 
 .logout-modal {
     position: relative;
@@ -79,9 +72,7 @@
     animation: logoutEntrada 0.2s ease-out;
 }
 
-/* ========================================
-   TÍTULO
-======================================== */
+/* Título */
 
 .logout-modal h2 {
     padding: 24px 24px 12px;
@@ -94,9 +85,7 @@
     font-weight: 600;
 }
 
-/* ========================================
-   TEXTO
-======================================== */
+/* Texto */
 
 .logout-modal p {
     padding: 8px 24px 20px;
@@ -109,9 +98,7 @@
     line-height: 1.6;
 }
 
-/* ========================================
-   BOTÕES
-======================================== */
+/* Botões */
 
 .logout-botoes {
     display: flex;
@@ -122,7 +109,7 @@
     padding: 12px 24px 22px;
 }
 
-/* ESTILO BASE DOS BOTÕES */
+/* Estilo base dos botões */
 
 .logout-botoes button {
     padding: 9px 16px;
@@ -142,9 +129,7 @@
         border-color 0.2s;
 }
 
-/* ========================================
-   CANCELAR
-======================================== */
+/* Botão cancelar */
 
 .logout-cancelar {
     background: var(--logout-fundo-cancelar);
@@ -158,9 +143,7 @@
     color: var(--logout-texto);
 }
 
-/* ========================================
-   CONFIRMAR
-======================================== */
+/* Botão confirmar */
 
 .logout-confirmar {
     background: #d93636;
@@ -176,9 +159,7 @@
     border-color: #b92c2c;
 }
 
-/* ========================================
-   ANIMAÇÃO
-======================================== */
+/* Animação de entrada */
 
 @keyframes logoutEntrada {
     from {
@@ -192,9 +173,7 @@
     }
 }
 
-/* ========================================
-   MOBILE
-======================================== */
+/* Ajustes para telas menores */
 
 @media (max-width: 480px) {
     .logout-modal {

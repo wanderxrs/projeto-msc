@@ -1,7 +1,4 @@
-
-/* ========================================
-   MODAL PRINCIPAL
-======================================== */
+/* Modal principal */
 
 .yrplace-criar-dialog {
     --comunidade-fundo: #ffffff;
@@ -26,9 +23,7 @@
 }
 
 
-/* ========================================
-   TÍTULO
-======================================== */
+/* Título */
 
 .yrplace-criar-titulo {
     color: var(--comunidade-texto);
@@ -51,16 +46,14 @@
 }
 
 
-/* ========================================
-   CONTEÚDO
-======================================== */
+/* Conteúdo */
 
 .yrplace-criar-conteudo {
     padding: 8px 24px 20px !important;
 }
 
 
-/* CAMPOS DE TEXTO */
+/* Campos de texto */
 
 .yrplace-criar-conteudo .MuiTextField-root {
     margin-top: 12px;
@@ -78,7 +71,7 @@
 }
 
 
-/* BORDA DOS CAMPOS */
+/* Borda dos campos */
 
 .yrplace-criar-conteudo .MuiOutlinedInput-notchedOutline {
     border-color: var(--comunidade-borda);
@@ -96,7 +89,7 @@
 }
 
 
-/* LABELS */
+/* Labels */
 
 .yrplace-criar-conteudo .MuiInputLabel-root {
     color: var(--comunidade-texto-secundario);
@@ -110,7 +103,7 @@
 }
 
 
-/* PLACEHOLDER */
+/* Placeholder */
 
 .yrplace-criar-conteudo .MuiInputBase-input::placeholder {
     color: var(--comunidade-texto-secundario);
@@ -118,9 +111,7 @@
 }
 
 
-/* ========================================
-   ÁREA DE IMAGEM
-======================================== */
+/* Área da imagem */
 
 .yrplace-criar-imagem {
     margin-top: 12px;
@@ -133,7 +124,7 @@
 }
 
 
-/* LABEL DA IMAGEM */
+/* Texto da imagem */
 
 .yrplace-criar-label {
     margin-bottom: 12px !important;
@@ -146,7 +137,7 @@
 }
 
 
-/* BOTÃO ESCOLHER IMAGEM */
+/* Botão de escolher imagem */
 
 .yrplace-upload-botao {
     color: var(--comunidade-texto) !important;
@@ -171,7 +162,7 @@
 }
 
 
-/* NOME DO ARQUIVO */
+/* Nome do arquivo */
 
 .yrplace-upload-nome {
     margin-top: 10px !important;
@@ -185,9 +176,7 @@
 }
 
 
-/* ========================================
-   MENSAGEM
-======================================== */
+/* Mensagem */
 
 .yrplace-criar-mensagem {
     margin: 8px 0 12px !important;
@@ -203,9 +192,7 @@
 }
 
 
-/* ========================================
-   BOTÕES INFERIORES
-======================================== */
+/* Botões inferiores */
 
 .yrplace-criar-acoes {
     padding: 16px 24px 22px !important;
@@ -216,7 +203,7 @@
 }
 
 
-/* CANCELAR */
+/* Botão cancelar */
 
 .yrplace-criar-cancelar {
     color: var(--comunidade-texto-secundario) !important;
@@ -238,7 +225,7 @@
 }
 
 
-/* CRIAR COMUNIDADE */
+/* Botão criar comunidade */
 
 .yrplace-criar-confirmar {
     background: #7c3aed !important;
@@ -266,9 +253,7 @@
 }
 
 
-/* ========================================
-   MODO ESCURO
-======================================== */
+/* Tema escuro */
 
 body.dark .yrplace-criar-dialog,
 body.dark-theme .yrplace-criar-dialog,
@@ -284,9 +269,7 @@ html[data-theme="dark"] .yrplace-criar-dialog {
 }
 
 
-/* ========================================
-   RESPONSIVIDADE
-======================================== */
+/* Ajustes para telas menores */
 
 @media (max-width: 480px) {
     .yrplace-criar-dialog .MuiPaper-root {

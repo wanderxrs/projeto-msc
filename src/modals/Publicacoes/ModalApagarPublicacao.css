@@ -1,4 +1,4 @@
-/* OVERLAY */
+/* Fundo do modal */
 .modal-overlay {
     position: fixed;
     top: 0;
@@ -19,7 +19,7 @@
     font-family: Arial, Helvetica, sans-serif;
 }
 
-/* MODAL */
+/* Modal de confirmação */
 .modal-apagar {
     width: 400px;
     max-width: calc(100% - 30px);
@@ -33,7 +33,7 @@
     color: var(--modal-apagar-text);
 }
 
-/* CABEÇALHO */
+/* Cabeçalho */
 .modal-header {
     display: flex;
     justify-content: space-between;
@@ -45,7 +45,7 @@
     color: var(--modal-apagar-text);
 }
 
-/* BOTÃO FECHAR */
+/* Botão de fechar */
 .btn-fechar {
     background: none;
     border: none;
@@ -65,7 +65,7 @@
     opacity: 0.7;
 }
 
-/* CONTEÚDO */
+/* Texto do modal */
 .modal-conteudo {
     margin-top: 20px;
     margin-bottom: 25px;
@@ -77,7 +77,7 @@
     color: var(--modal-apagar-text-secondary);
 }
 
-/* AÇÕES */
+/* Botões de ação */
 .modal-acoes {
     display: flex;
     justify-content: flex-end;
@@ -96,7 +96,7 @@
     transition: background 0.2s ease;
 }
 
-/* CANCELAR */
+/* Botão cancelar */
 .modal-acoes button:first-child {
     background: var(--modal-apagar-cancel-bg);
     color: var(--modal-apagar-cancel-text);
@@ -106,7 +106,7 @@
     background: var(--modal-apagar-cancel-hover);
 }
 
-/* APAGAR */
+/* Botão apagar */
 .btn-apagar-publicacao {
     background-color: #ec1616 !important;
     color: white !important;
@@ -116,10 +116,7 @@
     background-color: #990808 !important;
 }
 
-/* =========================================
-   MODO ESCURO
-========================================= */
-
+/* Modo escuro */
 [data-theme="dark"] .modal-apagar,
 :root:not([data-theme="light"]) .modal-apagar {
     --modal-apagar-bg: #0c0c0cd8;
@@ -133,10 +130,7 @@
     --modal-apagar-cancel-hover: #555555;
 }
 
-/* =========================================
-   MODO BRANCO
-========================================= */
-
+/* Modo claro */
 [data-theme="light"] .modal-apagar {
     --modal-apagar-bg: #ffffff;
     --modal-apagar-border: #e5e5e5;

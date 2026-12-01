@@ -1,10 +1,6 @@
- 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
-/* ========================================
-   VARIÁVEIS DE TEMA
-======================================== */
-
+/* Variáveis de tema */
 :root {
     --notif-texto: #f5f5f5;
     --notif-texto-secundario: #aaa;
@@ -25,10 +21,7 @@
     --notif-sombra: rgba(0, 0, 0, 0.35);
 }
 
-/* ========================================
-   TEMA CLARO
-======================================== */
-
+/* Tema claro */
 :root[data-theme="light"] {
     --notif-texto: #1f1f1f;
     --notif-texto-secundario: #737373;
@@ -49,10 +42,7 @@
     --notif-sombra: rgba(0, 0, 0, 0.15);
 }
 
-/* ========================================
-   OVERLAY
-======================================== */
-
+/* Fundo das notificações */
 .notificacoes-overlay {
     position: fixed;
     inset: 0;
@@ -77,10 +67,7 @@
     animation: aparecerOverlay 0.2s ease;
 }
 
-/* ========================================
-   MODAL
-======================================== */
-
+/* Modal */
 .modal-notificacoes {
     position: relative;
 
@@ -106,10 +93,7 @@
     animation: aparecerModal 0.25s ease;
 }
 
-/* ========================================
-   CABEÇALHO
-======================================== */
-
+/* Cabeçalho */
 .notificacoes-cabecalho {
     display: flex;
     align-items: center;
@@ -143,10 +127,7 @@
     font-size: 20px;
 }
 
-/* ========================================
-   BOTÃO FECHAR
-======================================== */
-
+/* Botão de fechar */
 .fechar-notificacoes {
     display: flex;
     align-items: center;
@@ -180,10 +161,7 @@
     outline-offset: 2px;
 }
 
-/* ========================================
-   CONTEÚDO
-======================================== */
-
+/* Conteúdo */
 .notificacoes-conteudo {
     min-height: 0;
     max-height: 500px;
@@ -196,8 +174,7 @@
     background: var(--notif-fundo-modal);
 }
 
-/* BARRA DE ROLAGEM */
-
+/* Barra de rolagem */
 .notificacoes-conteudo::-webkit-scrollbar {
     width: 6px;
 }
@@ -215,10 +192,7 @@
     background: var(--notif-texto-fraco);
 }
 
-/* ========================================
-   CARREGAMENTO / ERRO / ESTADO VAZIO
-======================================== */
-
+/* Estados de carregamento e lista vazia */
 .notificacoes-vazias {
     min-height: 260px;
 
@@ -258,18 +232,14 @@
     margin: 0;
 }
 
-/* ========================================
-   LISTA DE NOTIFICAÇÕES
-======================================== */
-
+/* Lista de notificações */
 .lista-notificacoes {
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
-/* ITEM */
-
+/* Item da notificação */
 .item-notificacao {
     display: flex;
     align-items: center;
@@ -294,10 +264,7 @@
     border-color: var(--notif-borda-hover);
 }
 
-/* ========================================
-   FOTO DO USUÁRIO
-======================================== */
-
+/* Foto do usuário */
 .notificacao-foto {
     flex-shrink: 0;
 }
@@ -324,10 +291,7 @@
     font-weight: 700;
 }
 
-/* ========================================
-   TEXTO DA NOTIFICAÇÃO
-======================================== */
-
+/* Texto da notificação */
 .notificacao-texto {
     flex: 1;
     min-width: 0;
@@ -357,8 +321,7 @@
     font-size: 11px;
 }
 
-/* LEGENDA */
-
+/* Legenda da publicação */
 .notificacao-legenda {
     display: block;
 
@@ -371,10 +334,7 @@
     overflow-wrap: anywhere;
 }
 
-/* ========================================
-   ÍCONE DA NOTIFICAÇÃO
-======================================== */
-
+/* Ícone da notificação */
 .notificacao-icone {
     display: flex;
     align-items: center;
@@ -386,10 +346,7 @@
     font-size: 17px;
 }
 
-/* ========================================
-   ANIMAÇÕES
-======================================== */
-
+/* Animações de abertura */
 @keyframes aparecerOverlay {
     from {
         opacity: 0;
@@ -412,10 +369,7 @@
     }
 }
 
-/* ========================================
-   RESPONSIVIDADE
-======================================== */
-
+/* Ajustes para telas menores */
 @media (max-width: 600px) {
     .notificacoes-overlay {
         padding: 12px;
@@ -460,8 +414,7 @@
     }
 }
 
-/* CELULARES PEQUENOS */
-
+/* Ajustes para celulares pequenos */
 @media (max-width: 360px) {
     .notificacoes-overlay {
         padding: 8px;
@@ -487,8 +440,7 @@
     }
 }
 
-/* REDUZIR ANIMAÇÕES */
-
+/* Desativar animações quando necessário */
 @media (prefers-reduced-motion: reduce) {
     .notificacoes-overlay,
     .modal-notificacoes {

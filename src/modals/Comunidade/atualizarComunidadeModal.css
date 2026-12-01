@@ -1,6 +1,4 @@
-/* =========================
-   MODAL
-========================= */
+/* Modal */
 
 .yrplace-atualizar-dialog .MuiPaper-root {
     background: #161616;
@@ -11,9 +9,7 @@
     transition: background 0.2s ease, color 0.2s ease;
 }
 
-/* =========================
-   TÍTULO
-========================= */
+/* Título */
 
 .yrplace-atualizar-titulo {
     font-size: 20px !important;
@@ -28,9 +24,7 @@
     font-weight: 400 !important;
 }
 
-/* =========================
-   CONTEÚDO
-========================= */
+/* Conteúdo */
 
 .yrplace-atualizar-conteudo {
     padding: 0 24px 16px !important;
@@ -66,9 +60,7 @@
     color: #f0f0f0;
 }
 
-/* =========================
-   IMAGEM
-========================= */
+/* Imagem */
 
 .yrplace-atualizar-imagem {
     margin-top: 8px;
@@ -102,9 +94,7 @@
     word-break: break-word;
 }
 
-/* =========================
-   MENSAGEM
-========================= */
+/* Mensagem */
 
 .yrplace-atualizar-mensagem {
     margin-bottom: 10px !important;
@@ -112,9 +102,7 @@
     font-size: 12px !important;
 }
 
-/* =========================
-   BOTÕES
-========================= */
+/* Botões */
 
 .yrplace-atualizar-acoes {
     padding: 16px 24px 22px !important;
@@ -146,9 +134,7 @@
     color: #999 !important;
 }
 
-/* =========================
-   WHITE MODE
-========================= */
+/* Tema claro */
 
 :root[data-theme="light"] .yrplace-atualizar-dialog .MuiPaper-root {
     background: #ffffff;

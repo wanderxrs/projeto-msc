@@ -1,7 +1,4 @@
-/* =========================================
-   OVERLAY
-========================================= */
-
+/* Fundo do menu */
 .overlay-menu {
     position: fixed;
     inset: 0;
@@ -18,10 +15,7 @@
     backdrop-filter: blur(4px);
 }
 
-/* =========================================
-   MENU
-========================================= */
-
+/* Menu */
 .modal-menu {
     width: 100%;
     max-width: 360px;
@@ -41,10 +35,7 @@
     animation: menuEntrada 0.2s ease-out;
 }
 
-/* =========================================
-   CABEÇALHO
-========================================= */
-
+/* Cabeçalho */
 .menu-cabecalho {
     padding: 24px 22px 18px;
 }
@@ -68,10 +59,7 @@
     font-size: 12px;
 }
 
-/* =========================================
-   OPÇÕES
-========================================= */
-
+/* Opções do menu */
 .menu-opcoes {
     padding: 0 10px;
 }
@@ -102,8 +90,7 @@
         color 0.2s ease;
 }
 
-/* ÍCONES */
-
+/* Ícones */
 .menu-item-icone {
     display: flex;
     align-items: center;
@@ -120,8 +107,7 @@
     border-radius: 9px;
 }
 
-/* TEXTOS */
-
+/* Texto das opções */
 .menu-item-texto {
     display: flex;
     flex-direction: column;
@@ -147,8 +133,7 @@
     font-weight: 400;
 }
 
-/* SETAS */
-
+/* Setas */
 .menu-item-seta {
     flex-shrink: 0;
 
@@ -157,8 +142,7 @@
     color: var(--menu-seta);
 }
 
-/* HOVER */
-
+/* Efeito ao passar o mouse */
 .item-menu:hover {
     background: var(--menu-hover);
 }
@@ -171,10 +155,7 @@
     color: var(--menu-text);
 }
 
-/* =========================================
-   RODAPÉ / LOGOUT
-========================================= */
-
+/* Rodapé e botão de sair */
 .menu-rodape {
     margin-top: 12px;
 
@@ -196,10 +177,7 @@
     background: var(--menu-logout-hover);
 }
 
-/* =========================================
-   MODO ESCURO
-========================================= */
-
+/* Tema escuro */
 [data-theme="dark"] .modal-menu,
 :root:not([data-theme="light"]) .modal-menu {
     --menu-bg: #1a1a1a;
@@ -220,10 +198,7 @@
     --menu-logout-hover: #2b2b2b;
 }
 
-/* =========================================
-   WHITE MODE
-========================================= */
-
+/* Tema claro */
 [data-theme="light"] .modal-menu {
     --menu-bg: #ffffff;
     --menu-border: #e7e7e7;
@@ -243,10 +218,7 @@
     --menu-logout-hover: #f3f3f3;
 }
 
-/* =========================================
-   ANIMAÇÃO
-========================================= */
-
+/* Animação de entrada */
 @keyframes menuEntrada {
     from {
         opacity: 0;
@@ -259,10 +231,7 @@
     }
 }
 
-/* =========================================
-   RESPONSIVIDADE
-========================================= */
-
+/* Ajustes para telas menores */
 @media (max-width: 480px) {
     .modal-menu {
         max-width: 100%;

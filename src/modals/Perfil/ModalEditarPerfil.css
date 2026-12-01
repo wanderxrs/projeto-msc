@@ -1,9 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
-/* =========================================
-   CONFIGURAÇÕES DE TEMA
-========================================= */
-
+/* Tema escuro */
 :root,
 :root[data-theme="dark"] {
     --editar-modal-bg: rgba(26, 26, 26, 0.92);
@@ -59,10 +56,7 @@
     --editar-scrollbar: #444444;
 }
 
-/* =========================================
-   WHITE MODE
-========================================= */
-
+/* Tema claro */
 :root[data-theme="light"] {
     --editar-modal-bg: rgba(255, 255, 255, 0.96);
     --editar-modal-texto: #333333;
@@ -117,10 +111,7 @@
     --editar-scrollbar: #cccccc;
 }
 
-/* =========================================
-   OVERLAY
-========================================= */
-
+/* Fundo do modal */
 .modal-editar-overlay {
     position: fixed;
     inset: 0;
@@ -142,10 +133,7 @@
     font-family: 'Inter', sans-serif;
 }
 
-/* =========================================
-   MODAL
-========================================= */
-
+/* Modal de edição */
 .modal-editar-perfil {
     width: 100%;
     max-width: 500px;
@@ -177,10 +165,7 @@
     box-sizing: border-box;
 }
 
-/* =========================================
-   CABEÇALHO
-========================================= */
-
+/* Cabeçalho */
 .modal-editar-cabecalho {
     display: flex;
     align-items: center;
@@ -201,10 +186,7 @@
     letter-spacing: -0.5px;
 }
 
-/* =========================================
-   BOTÃO FECHAR
-========================================= */
-
+/* Botão de fechar */
 .modal-editar-fechar {
     display: flex;
     align-items: center;
@@ -238,10 +220,7 @@
     background-color: var(--editar-fechar-hover-bg);
 }
 
-/* =========================================
-   CAMPO DA CAPA
-========================================= */
-
+/* Imagem de capa */
 .campo-capa {
     position: relative;
     margin-bottom: 22px;
@@ -269,10 +248,7 @@
     line-height: 1.5;
 }
 
-/* =========================================
-   BOTÕES DE IMAGEM
-========================================= */
-
+/* Botões de imagem */
 .botao-imagem {
     display: inline-flex;
     align-items: center;
@@ -313,10 +289,7 @@
     bottom: 12px;
 }
 
-/* =========================================
-   FOTO DE PERFIL
-========================================= */
-
+/* Foto de perfil */
 .campo-foto-perfil {
     display: flex;
     align-items: center;
@@ -341,10 +314,7 @@
     object-fit: cover;
 }
 
-/* =========================================
-   CAMPO DO NOME
-========================================= */
-
+/* Campo do nome */
 .campo-nome-perfil {
     display: flex;
     flex-direction: column;
@@ -397,10 +367,7 @@
     opacity: 1;
 }
 
-/* =========================================
-   MENSAGEM DE ERRO
-========================================= */
-
+/* Mensagem de erro */
 .erro-editar-perfil {
     margin: 0 0 16px;
 
@@ -411,10 +378,7 @@
     line-height: 1.6;
 }
 
-/* =========================================
-   AÇÕES
-========================================= */
-
+/* Botões de ação */
 .modal-editar-acoes {
     display: flex;
     justify-content: flex-end;
@@ -443,10 +407,7 @@
         color 0.3s ease;
 }
 
-/* =========================================
-   BOTÃO CANCELAR
-========================================= */
-
+/* Botão cancelar */
 .botao-cancelar-edicao {
     border: 2px solid var(--editar-cancelar-borda);
 
@@ -459,10 +420,7 @@
     background-color: var(--editar-cancelar-hover-bg);
 }
 
-/* =========================================
-   BOTÃO SALVAR
-========================================= */
-
+/* Botão salvar */
 .botao-salvar-edicao {
     border: 2px solid var(--editar-salvar-borda);
 
@@ -475,20 +433,14 @@
     background-color: var(--editar-salvar-hover-bg);
 }
 
-/* =========================================
-   BOTÕES DESABILITADOS
-========================================= */
-
+/* Botões desabilitados */
 .modal-editar-acoes button:disabled,
 .modal-editar-fechar:disabled {
     opacity: 0.6;
     cursor: not-allowed;
 }
 
-/* =========================================
-   SCROLLBAR
-========================================= */
-
+/* Barra de rolagem */
 .modal-editar-perfil::-webkit-scrollbar {
     width: 6px;
 }
@@ -502,10 +454,7 @@
     background-color: var(--editar-scrollbar);
 }
 
-/* =========================================
-   RESPONSIVIDADE
-========================================= */
-
+/* Ajustes para telas menores */
 @media (max-width: 480px) {
     .modal-editar-overlay {
         padding: 12px;

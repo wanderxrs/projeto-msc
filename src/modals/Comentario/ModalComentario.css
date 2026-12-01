@@ -1,7 +1,4 @@
-
-/* ============================== */
-/* MODAL OVERLAY */
-/* ============================== */
+/* Fundo do modal */
 
 .modal-overlay {
     position: fixed;
@@ -17,9 +14,7 @@
     backdrop-filter: blur(4px);
 }
 
-/* ============================== */
-/* DARK MODE */
-/* ============================== */
+/* Modal */
 
 .modal-comentario {
     width: 400px;
@@ -34,7 +29,7 @@
     font-family: "Inter", sans-serif;
 }
 
-/* Header */
+/* Cabeçalho */
 
 .modal-header {
     display: flex;
@@ -103,7 +98,7 @@
     border-color: #b90404;
 }
 
-/* Estado disabled */
+/* Botões desativados */
 
 .opcoes-comentario button:disabled,
 .modal-acoes button:disabled,
@@ -153,7 +148,7 @@
     font-size: 14px;
 }
 
-/* Ações */
+/* Ações do modal */
 
 .modal-acoes {
     display: flex;
@@ -171,7 +166,7 @@
     transition: 0.2s;
 }
 
-/* Voltar */
+/* Botão voltar */
 
 .modal-acoes button:first-child {
     background: #444;
@@ -182,7 +177,7 @@
     background: #555;
 }
 
-/* Salvar */
+/* Botão salvar */
 
 .modal-acoes button:last-child {
     background: #2e7d32;
@@ -193,10 +188,7 @@
     background: #256628;
 }
 
-
-/* ============================== */
-/* WHITE MODE */
-/* ============================== */
+/* Tema claro */
 
 :root[data-theme="light"] .modal-comentario {
     background: #ffffff;
@@ -205,7 +197,7 @@
     box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
 }
 
-/* Header */
+/* Cabeçalho */
 
 :root[data-theme="light"] .modal-header h2 {
     color: #222222;
@@ -246,13 +238,13 @@
     border-color: #b90404;
 }
 
-/* Label */
+/* Texto do campo */
 
 :root[data-theme="light"] .editar-comentario label {
     color: #555555;
 }
 
-/* Textarea */
+/* Campo de edição */
 
 :root[data-theme="light"] .editar-comentario textarea {
     background: #f8f8f8;

@@ -1,7 +1,4 @@
-
-/* =========================================
-   VARIÁVEIS DO TEMA ESCURO
-========================================= */
+/* Variáveis do tema escuro */
 
 .minhas-comunidades-fundo {
     --modal-bg: #1a1a1ae8;
@@ -30,9 +27,7 @@
     --modal-delete-hover: #321e1e;
 }
 
-/* =========================================
-   WHITE MODE
-========================================= */
+/* Tema claro */
 
 :root[data-theme="light"] .minhas-comunidades-fundo {
     --modal-bg: #ffffffed;
@@ -61,9 +56,7 @@
     --modal-delete-hover: #fff0f0;
 }
 
-/* =========================================
-   FUNDO DO MODAL
-========================================= */
+/* Fundo do modal */
 
 .minhas-comunidades-fundo {
     position: fixed;
@@ -82,9 +75,7 @@
     box-sizing: border-box;
 }
 
-/* =========================================
-   MODAL
-========================================= */
+/* Modal */
 
 .minhas-comunidades-modal {
     width: 100%;
@@ -109,9 +100,7 @@
     box-sizing: border-box;
 }
 
-/* =========================================
-   CABEÇALHO
-========================================= */
+/* Cabeçalho */
 
 .minhas-comunidades-cabecalho {
     display: flex;
@@ -155,9 +144,7 @@
     color: var(--modal-close-hover);
 }
 
-/* =========================================
-   AÇÕES DO CABEÇALHO
-========================================= */
+/* Ações do cabeçalho */
 
 .minhas-comunidades-acoes {
     display: flex;
@@ -175,9 +162,7 @@
     font-size: 13px;
 }
 
-/* =========================================
-   BOTÃO CRIAR COMUNIDADE
-========================================= */
+/* Botão criar comunidade */
 
 .botao-criar-comunidade {
     padding: 10px 14px;
@@ -200,9 +185,7 @@
     background: var(--modal-create-hover);
 }
 
-/* =========================================
-   LISTA DE COMUNIDADES
-========================================= */
+/* Lista de comunidades */
 
 .minhas-comunidades-lista {
     display: flex;
@@ -214,9 +197,7 @@
     overflow-y: auto;
 }
 
-/* =========================================
-   CARD DA COMUNIDADE
-========================================= */
+/* Card da comunidade */
 
 .minha-comunidade-card {
     display: flex;
@@ -240,9 +221,7 @@
     border-color: var(--modal-text-secondary);
 }
 
-/* =========================================
-   IMAGEM
-========================================= */
+/* Imagem da comunidade */
 
 .minha-comunidade-imagem {
     width: 68px;
@@ -256,9 +235,7 @@
     border-radius: 9px;
 }
 
-/* =========================================
-   INFORMAÇÕES DA COMUNIDADE
-========================================= */
+/* Informações da comunidade */
 
 .minha-comunidade-dados {
     flex: 1;
@@ -289,9 +266,7 @@
     overflow-wrap: anywhere;
 }
 
-/* =========================================
-   BOTÕES DOS CARDS
-========================================= */
+/* Botões dos cards */
 
 .minha-comunidade-acoes {
     display: flex;
@@ -318,7 +293,7 @@
     transition: background 0.2s ease;
 }
 
-/* Editar */
+/* Botão editar */
 
 .botao-editar-comunidade {
     background: var(--modal-button-bg);
@@ -329,7 +304,7 @@
     background: var(--modal-button-hover);
 }
 
-/* Excluir */
+/* Botão excluir */
 
 .botao-excluir-comunidade {
     background: transparent;
@@ -342,9 +317,7 @@
     background: var(--modal-delete-hover);
 }
 
-/* =========================================
-   MENSAGENS E LISTA VAZIA
-========================================= */
+/* Mensagens e lista vazia */
 
 .minhas-comunidades-mensagem,
 .minhas-comunidades-vazio {
@@ -386,9 +359,7 @@
     line-height: 1.6;
 }
 
-/* =========================================
-   RESPONSIVIDADE PARA CELULARES
-========================================= */
+/* Ajustes para telas menores */
 
 @media (max-width: 600px) {
     .minhas-comunidades-fundo {

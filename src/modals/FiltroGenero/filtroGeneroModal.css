@@ -1,8 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
-/* =========================================
-   CONFIGURAÇÕES DE TEMA
-========================================= */
+/* Configurações de tema */
 
 :root,
 :root[data-theme="dark"] {
@@ -26,7 +24,7 @@
     --filtro-efeito-hover: rgba(255, 255, 255, 0.25);
 }
 
-/* WHITE MODE */
+/* Tema claro */
 
 :root[data-theme="light"] {
     --filtro-modal-bg: rgba(255, 255, 255, 0.95);
@@ -49,9 +47,7 @@
     --filtro-efeito-hover: rgba(0, 0, 0, 0.08);
 }
 
-/* =========================================
-   OVERLAY
-========================================= */
+/* Fundo do modal */
 
 .modal-filtro-overlay {
     position: fixed;
@@ -68,9 +64,7 @@
     z-index: 1000;
 }
 
-/* =========================================
-   MODAL
-========================================= */
+/* Modal */
 
 .modal-filtro {
     width: 360px;
@@ -96,9 +90,7 @@
     font-family: 'Inter', sans-serif;
 }
 
-/* =========================================
-   TÍTULO
-========================================= */
+/* Título */
 
 .modal-filtro h2 {
     margin: 0 0 20px;
@@ -110,9 +102,7 @@
     text-align: center;
 }
 
-/* =========================================
-   LISTA DE GÊNEROS
-========================================= */
+/* Lista de gêneros */
 
 .lista-generos {
     display: grid;
@@ -120,9 +110,7 @@
     gap: 10px;
 }
 
-/* =========================================
-   BOTÕES DE GÊNERO
-========================================= */
+/* Botões de gênero */
 
 .botao-genero {
     height: 40px;
@@ -157,9 +145,7 @@
     transform: scale(0.97);
 }
 
-/* =========================================
-   BOTÃO CANCELAR
-========================================= */
+/* Botão cancelar */
 
 .botao-cancelar {
     display: block;
@@ -194,7 +180,7 @@
     overflow: hidden;
 }
 
-/* EFEITO DE BRILHO */
+/* Efeito de brilho */
 
 .botao-cancelar::after {
     content: "";
@@ -224,9 +210,7 @@
     background-color: var(--filtro-cancelar-hover-bg);
 }
 
-/* =========================================
-   RESPONSIVIDADE
-========================================= */
+/* Ajustes para telas menores */
 
 @media (max-width: 400px) {
     .modal-filtro {

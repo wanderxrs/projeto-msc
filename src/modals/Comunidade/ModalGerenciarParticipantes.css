@@ -1,6 +1,4 @@
-/* =========================================
-   CONFIGURAÇÕES DE TEMA
-========================================= */
+/* Configurações de tema */
 
 :root,
 :root[data-theme="dark"] {
@@ -42,9 +40,7 @@
     --gerenciar-scrollbar: #444444;
 }
 
-/* =========================================
-   WHITE MODE
-========================================= */
+/* Tema claro */
 
 :root[data-theme="light"] {
     --gerenciar-overlay: rgba(0, 0, 0, 0.35);
@@ -85,9 +81,7 @@
     --gerenciar-scrollbar: #cccccc;
 }
 
-/* =========================================
-   OVERLAY
-========================================= */
+/* Fundo do modal */
 
 .modal-gerenciar-overlay {
     position: fixed;
@@ -108,9 +102,7 @@
     -webkit-backdrop-filter: blur(4px);
 }
 
-/* =========================================
-   MODAL
-========================================= */
+/* Modal */
 
 .modal-gerenciar {
     width: 100%;
@@ -139,9 +131,7 @@
         border-color 0.2s ease;
 }
 
-/* =========================================
-   CABEÇALHO
-========================================= */
+/* Cabeçalho */
 
 .modal-gerenciar-header {
     display: flex;
@@ -171,9 +161,7 @@
     line-height: 1.5;
 }
 
-/* =========================================
-   BOTÃO FECHAR
-========================================= */
+/* Botão fechar */
 
 .modal-gerenciar-fechar {
     background: transparent;
@@ -198,9 +186,7 @@
     background: var(--gerenciar-fechar-hover);
 }
 
-/* =========================================
-   ABAS
-========================================= */
+/* Abas */
 
 .modal-gerenciar-abas {
     display: flex;
@@ -242,9 +228,7 @@
     font-weight: 600;
 }
 
-/* =========================================
-   CONTEÚDO
-========================================= */
+/* Conteúdo */
 
 .modal-gerenciar-conteudo {
     padding: 15px 20px;
@@ -255,9 +239,7 @@
     max-height: 400px;
 }
 
-/* =========================================
-   PARTICIPANTES
-========================================= */
+/* Participantes */
 
 .participante-item {
     display: flex;
@@ -310,9 +292,7 @@
     white-space: nowrap;
 }
 
-/* =========================================
-   BOTÕES DE MODERAÇÃO
-========================================= */
+/* Botões de moderação */
 
 .botao-bloquear,
 .botao-desbloquear {
@@ -335,7 +315,7 @@
         opacity 0.2s ease;
 }
 
-/* BLOQUEAR */
+/* Bloquear */
 
 .botao-bloquear {
     background: var(--gerenciar-bloquear-bg);
@@ -346,7 +326,7 @@
     background: var(--gerenciar-bloquear-hover);
 }
 
-/* DESBLOQUEAR */
+/* Desbloquear */
 
 .botao-desbloquear {
     background: var(--gerenciar-desbloquear-bg);
@@ -359,7 +339,7 @@
     background: var(--gerenciar-desbloquear-hover);
 }
 
-/* DESABILITADOS */
+/* Botões desabilitados */
 
 .botao-bloquear:disabled,
 .botao-desbloquear:disabled {
@@ -367,9 +347,7 @@
     cursor: not-allowed;
 }
 
-/* =========================================
-   MENSAGEM
-========================================= */
+/* Mensagem */
 
 .modal-gerenciar-mensagem {
     margin: 12px 20px 0;
@@ -380,9 +358,7 @@
     line-height: 1.5;
 }
 
-/* =========================================
-   ESTADO VAZIO
-========================================= */
+/* Estado vazio */
 
 .modal-gerenciar-vazio {
     text-align: center;
@@ -394,9 +370,7 @@
     font-size: 14px;
 }
 
-/* =========================================
-   RODAPÉ
-========================================= */
+/* Rodapé */
 
 .modal-gerenciar-footer {
     padding: 15px 20px;
@@ -431,9 +405,7 @@
     background: var(--gerenciar-footer-botao-hover);
 }
 
-/* =========================================
-   SCROLLBAR
-========================================= */
+/* Barra de rolagem */
 
 .modal-gerenciar-conteudo::-webkit-scrollbar {
     width: 6px;
@@ -448,9 +420,7 @@
     border-radius: 10px;
 }
 
-/* =========================================
-   RESPONSIVIDADE
-========================================= */
+/* Ajustes para telas menores */
 
 @media (max-width: 480px) {
     .modal-gerenciar {
