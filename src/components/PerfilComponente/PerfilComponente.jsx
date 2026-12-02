@@ -6,7 +6,6 @@ import "./perfilComponente.css";
 import ModalArtistasEmAlta from "../../modals/ArtistaEmAlta/ModalArtistasEmAlta";
 import MinhasComunidadesModal from "../../modals/Comunidade/MinhasComunidadesModal";
 
-// Ícones
 import { HiChevronRight } from "react-icons/hi";
 import { HiUser } from "react-icons/hi";
 import { HiTrendingUp } from "react-icons/hi";
@@ -45,12 +44,10 @@ function PerfilComponente() {
         );
     }
 
-    // Abrir perfil do usuário
     const abrirMeuPerfil = () => {
         navegar(`/perfil/${usuario.id}`);
     };
 
-    // Abrir comunidades das quais o usuário participa
     const abrirComunidades = () => {
         navegar(`/participandoComunidade/${usuario.id}`);
     };
@@ -58,42 +55,18 @@ function PerfilComponente() {
     return (
         <div className="perfil-componente">
             <div className="perfil-usuario">
-                {/* Foto de perfil clicável */}
                 <img
                     className="foto-perfil"
                     src={usuario.foto_url || "/avatar-padrao.png"}
                     alt="Foto de perfil"
                     onClick={abrirMeuPerfil}
                     title="Acessar meu perfil"
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(evento) => {
-                        if (
-                            evento.key === "Enter" ||
-                            evento.key === " "
-                        ) {
-                            evento.preventDefault();
-                            abrirMeuPerfil();
-                        }
-                    }}
                 />
 
                 <div className="informacoes-usuario">
-                    {/* Nome clicável */}
                     <h2
                         onClick={abrirMeuPerfil}
                         title="Acessar meu perfil"
-                        role="button"
-                        tabIndex={0}
-                        onKeyDown={(evento) => {
-                            if (
-                                evento.key === "Enter" ||
-                                evento.key === " "
-                            ) {
-                                evento.preventDefault();
-                                abrirMeuPerfil();
-                            }
-                        }}
                     >
                         {usuario.nome}
                     </h2>
@@ -130,15 +103,6 @@ function PerfilComponente() {
                     role="button"
                     tabIndex={0}
                     onClick={() => navegar("/letras-publicas")}
-                    onKeyDown={(evento) => {
-                        if (
-                            evento.key === "Enter" ||
-                            evento.key === " "
-                        ) {
-                            evento.preventDefault();
-                            navegar("/letras-publicas");
-                        }
-                    }}
                 >
                     <MdLyrics />
                     <strong>Letras de músicas</strong>
@@ -151,15 +115,6 @@ function PerfilComponente() {
                 role="button"
                 tabIndex={0}
                 onClick={abrirComunidades}
-                onKeyDown={(evento) => {
-                    if (
-                        evento.key === "Enter" ||
-                        evento.key === " "
-                    ) {
-                        evento.preventDefault();
-                        abrirComunidades();
-                    }
-                }}
             >
                 <Orbit size={20} />
                 <strong>Comunidades que faço parte</strong>
@@ -171,15 +126,6 @@ function PerfilComponente() {
                 role="button"
                 tabIndex={0}
                 onClick={() => navegar("/albuns-avaliados")}
-                onKeyDown={(evento) => {
-                    if (
-                        evento.key === "Enter" ||
-                        evento.key === " "
-                    ) {
-                        evento.preventDefault();
-                        navegar("/albuns-avaliados");
-                    }
-                }}
             >
                 <PiVinylRecordBold />
                 <strong>Álbuns avaliados</strong>
@@ -194,15 +140,6 @@ function PerfilComponente() {
                 role="button"
                 tabIndex={0}
                 onClick={() => setMinhasComunidadesAberto(true)}
-                onKeyDown={(evento) => {
-                    if (
-                        evento.key === "Enter" ||
-                        evento.key === " "
-                    ) {
-                        evento.preventDefault();
-                        setMinhasComunidadesAberto(true);
-                    }
-                }}
             >
                 <HiUsers />
                 <strong>Minhas comunidades</strong>

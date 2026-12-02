@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { fazerPublicacao } from "../../api";
-import { IoClose } from "react-icons/io5";
+import { IoClose, IoImageOutline, IoVideocamOutline } from "react-icons/io5";
 import "./ModalPublicacao.css";
 
 function ModalPublicacao({
@@ -33,7 +33,6 @@ function ModalPublicacao({
             return;
         }
 
-        // Limite de 50 MB por arquivo.
         if (arquivo.size > 50 * 1024 * 1024) {
             setMensagem("O arquivo deve ter no máximo 50 MB.");
             setImagem(null);
@@ -42,7 +41,6 @@ function ModalPublicacao({
             return;
         }
 
-        // Formatos de vídeo aceitos.
         const formatosVideo = [
             "video/mp4",
             "video/webm",
@@ -82,7 +80,6 @@ function ModalPublicacao({
 
         if (carregando) return;
 
-        // Exige pelo menos texto ou mídia.
         if (!imagem && !legenda.trim()) {
             setMensagem(
                 "Escreva algo ou selecione uma imagem ou vídeo."
@@ -90,7 +87,6 @@ function ModalPublicacao({
             return;
         }
 
-        // Comunidade é obrigatória.
         if (!comunidade) {
             setMensagem("Comunidade não definida.");
             return;
@@ -98,13 +94,11 @@ function ModalPublicacao({
 
         const dadosPublicacao = new FormData();
 
-        // Envia mídia somente se houver arquivo.
         if (imagem) {
             dadosPublicacao.append("imagem", imagem);
             dadosPublicacao.append("tipo_midia", tipoMidia);
         }
 
-        // Legenda e comunidade.
         dadosPublicacao.append("legenda", legenda.trim());
         dadosPublicacao.append("comunidade", comunidade);
 
@@ -182,12 +176,15 @@ function ModalPublicacao({
                         disabled={carregando}
                     />
 
-                    {/* Informações do arquivo selecionado */}
                     {imagem && (
                         <div className="arquivo-selecionado">
 
                             <p>
-                                {tipoMidia === "video" ? "🎬" : "🖼️"}{" "}
+                                {tipoMidia === "video" ? (
+                                    <IoVideocamOutline size={20} />
+                                ) : (
+                                    <IoImageOutline size={20} />
+                                )}{" "}
                                 {tipoMidia === "video"
                                     ? "Vídeo selecionado:"
                                     : "Imagem selecionada:"}

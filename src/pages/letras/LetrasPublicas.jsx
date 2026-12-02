@@ -54,7 +54,6 @@ function LetrasPublicas() {
     return (
         <main className="letras-publicas">
 
-            {/* BOTÃO FLUTUANTE HOME */}
             <button
                 type="button"
                 className="botao-home-letras"

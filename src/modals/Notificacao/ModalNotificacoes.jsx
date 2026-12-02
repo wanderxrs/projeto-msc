@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
@@ -14,7 +13,6 @@ function ModalNotificacoes({ onClose }) {
     const [carregando, setCarregando] = useState(true);
     const [erro, setErro] = useState("");
 
-    // Buscar notificações
     useEffect(() => {
         async function buscarNotificacoes() {
             try {
@@ -37,7 +35,6 @@ function ModalNotificacoes({ onClose }) {
         buscarNotificacoes();
     }, []);
 
-    // Formatar data
     function formatarData(data) {
         if (!data) return "";
 
@@ -56,7 +53,6 @@ function ModalNotificacoes({ onClose }) {
         });
     }
 
-    // Mensagem da notificação
     function mensagemNotificacao(notificacao) {
         if (notificacao.tipo === "curtida") {
             return "curtiu sua publicação.";
@@ -69,7 +65,6 @@ function ModalNotificacoes({ onClose }) {
         return "interagiu com sua publicação.";
     }
 
-    // Ícone da notificação
     function iconeNotificacao(notificacao) {
         if (notificacao.tipo === "curtida") {
             return <FaHeart />;
@@ -82,7 +77,6 @@ function ModalNotificacoes({ onClose }) {
         return <FaBell />;
     }
 
-    // Conteúdo do modal
     const modal = (
         <div
             className="notificacoes-overlay"
@@ -95,7 +89,6 @@ function ModalNotificacoes({ onClose }) {
                 aria-modal="true"
                 aria-labelledby="titulo-notificacoes"
             >
-                {/* CABEÇALHO */}
                 <div className="notificacoes-cabecalho">
                     <div className="notificacoes-titulo">
                         <FaBell />
@@ -115,7 +108,6 @@ function ModalNotificacoes({ onClose }) {
                     </button>
                 </div>
 
-                {/* CONTEÚDO */}
                 <div className="notificacoes-conteudo">
                     {carregando ? (
                         <div className="notificacoes-vazias">
@@ -149,7 +141,6 @@ function ModalNotificacoes({ onClose }) {
                                     className="item-notificacao"
                                     key={notificacao.id}
                                 >
-                                    {/* FOTO DO USUÁRIO */}
                                     <div className="notificacao-foto">
                                         {notificacao.foto_url ? (
                                             <img
@@ -168,7 +159,6 @@ function ModalNotificacoes({ onClose }) {
                                         )}
                                     </div>
 
-                                    {/* TEXTO */}
                                     <div className="notificacao-texto">
                                         <p>
                                             <strong>
@@ -192,7 +182,6 @@ function ModalNotificacoes({ onClose }) {
                                         </small>
                                     </div>
 
-                                    {/* ÍCONE */}
                                     <div className="notificacao-icone">
                                         {iconeNotificacao(notificacao)}
                                     </div>
@@ -205,7 +194,6 @@ function ModalNotificacoes({ onClose }) {
         </div>
     );
 
-    // Renderiza diretamente no body para evitar problemas de posicionamento
     return createPortal(modal, document.body);
 }
 

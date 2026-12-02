@@ -1,4 +1,3 @@
-
 import { useNavigate } from "react-router-dom";
 import { IoMenu } from "react-icons/io5";
 import {
@@ -9,7 +8,7 @@ import { VscCommentCompact } from "react-icons/vsc";
 
 import "./Publicacao.css";
 
-// Guarda o vídeo que está sendo reproduzido atualmente.
+
 let videoEmReproducao = null;
 
 function Publicacao({
@@ -21,7 +20,6 @@ function Publicacao({
 }) {
     const navigate = useNavigate();
 
-    // Pausa o vídeo anterior quando outro começa a reproduzir.
     function controlarReproducao(evento) {
         const videoAtual = evento.currentTarget;
 
@@ -32,14 +30,12 @@ function Publicacao({
         videoEmReproducao = videoAtual;
     }
 
-    // Limpa a referência quando o vídeo é pausado.
     function limparReproducao(evento) {
         if (videoEmReproducao === evento.currentTarget) {
             videoEmReproducao = null;
         }
     }
 
-    // Identifica se a mídia da publicação é um vídeo.
     function ehVideo() {
         if (publicacao.tipo_midia) {
             return publicacao.tipo_midia.toLowerCase() === "video";
@@ -53,10 +49,8 @@ function Publicacao({
         );
     }
 
-    // Verifica se o usuário pode excluir a publicação.
     const mostrarExclusao = podeExcluir ?? publicacao.eh_dono;
 
-    // Abre o perfil do autor da publicação.
     function abrirPerfil() {
         navigate(`/perfil/${publicacao.usuario_id}`);
     }
@@ -64,7 +58,6 @@ function Publicacao({
     return (
         <article className="publicacao">
 
-            {/* Cabeçalho */}
             <div className="cabecalho-publicacao">
 
                 <img
@@ -93,7 +86,6 @@ function Publicacao({
 
                 </div>
 
-                {/* Opções de exclusão */}
                 {mostrarExclusao && (
                     <button
                         type="button"
@@ -117,12 +109,10 @@ function Publicacao({
 
             </div>
 
-            {/* Legenda */}
             {publicacao.legenda && (
                 <p>{publicacao.legenda}</p>
             )}
 
-            {/* Comunidade */}
             {publicacao.nome_comunidade && (
                 <div className="comunidade-publicacao">
 
@@ -141,7 +131,6 @@ function Publicacao({
                 </div>
             )}
 
-            {/* Imagem ou vídeo */}
             {publicacao.imagem_url && (
                 <div className="midia-container">
 
@@ -169,10 +158,8 @@ function Publicacao({
                 </div>
             )}
 
-            {/* Curtidas e comentários */}
             <div className="area-curtida">
 
-                {/* Botão de curtir */}
                 <button
                     type="button"
                     className="botao-curtida"
@@ -199,12 +186,10 @@ function Publicacao({
                     </span>
                 </button>
 
-                {/* Quantidade de curtidas */}
                 <span className="quantidade-curtidas">
                     {Number(publicacao.total_curtidas) || 0}
                 </span>
 
-                {/* Botão de comentários */}
                 <button
                     type="button"
                     className="botao-comentar"
@@ -216,7 +201,6 @@ function Publicacao({
                     <VscCommentCompact fontSize={26} />
                 </button>
 
-                {/* Quantidade de comentários */}
                 {Number(publicacao.total_comentarios) || 0}
 
             </div>

@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { IoChevronForward } from "react-icons/io5";
@@ -19,7 +18,6 @@ function ComunidadesRecomendadas() {
     const [nomeBusca, setNomeBusca] = useState("");
     const [modalFiltroAberto, setModalFiltroAberto] = useState(false);
 
-    // Carrega as comunidades disponíveis.
     async function carregarComunidades() {
         try {
             const resposta = await buscarComunidadesDisponiveis();
@@ -36,12 +34,10 @@ function ComunidadesRecomendadas() {
         }
     }
 
-    // Carrega as comunidades ao abrir o componente.
     useEffect(() => {
         carregarComunidades();
     }, []);
 
-    // Pesquisa comunidades pelo nome.
     async function pesquisarComunidades() {
         if (nomeBusca.trim() === "") {
             carregarComunidades();
@@ -63,7 +59,6 @@ function ComunidadesRecomendadas() {
         }
     }
 
-    // Filtra comunidades por gênero musical.
     async function filtrarPorGenero(genero) {
         try {
             const resposta = await filtroGeneroComunidade(genero);
@@ -82,17 +77,13 @@ function ComunidadesRecomendadas() {
         }
     }
 
-    // Abre a página da comunidade.
     function abrirComunidade(id) {
         navigate(`/comunidade/${id}`);
     }
 
     return (
         <aside className="comunidades-recomendadas">
-
-            {/* Barra de pesquisa e filtro */}
             <div className="barra-comunidades">
-
                 <div className="input-container">
                     <input
                         className="styled_input_bar"
@@ -126,21 +117,17 @@ function ComunidadesRecomendadas() {
                 </button>
             </div>
 
-            {/* Título */}
             <h2>
                 {nomeBusca
                     ? "Resultados da pesquisa"
                     : "Comunidades recomendadas"}
             </h2>
 
-            {/* Lista de comunidades */}
             <div className="lista-comunidades">
-
                 {comunidades.length === 0 ? (
                     <p>Nenhuma comunidade disponível.</p>
                 ) : (
                     comunidades.map((comunidade) => (
-
                         <div
                             className="item-comunidade"
                             key={comunidade.id}
@@ -157,7 +144,6 @@ function ComunidadesRecomendadas() {
                                 }
                             }}
                         >
-
                             <img
                                 src={
                                     comunidade.imagem_url ||
@@ -167,7 +153,6 @@ function ComunidadesRecomendadas() {
                                 className="imagem_rec_comunidades"
                             />
 
-                            {/* Nome da comunidade */}
                             <p
                                 style={{
                                     fontFamily: "'Inter', sans-serif",
@@ -179,25 +164,20 @@ function ComunidadesRecomendadas() {
                                 {comunidade.nome}
                             </p>
 
-                            {/* Ícone de seta */}
                             <IoChevronForward
                                 className="seta-comunidade"
                                 aria-hidden="true"
                             />
-
                         </div>
                     ))
                 )}
-
             </div>
 
-            {/* Modal de filtro por gênero */}
             <FiltroGeneroModal
                 aberto={modalFiltroAberto}
                 fechar={() => setModalFiltroAberto(false)}
                 aplicarFiltro={filtrarPorGenero}
             />
-
         </aside>
     );
 }

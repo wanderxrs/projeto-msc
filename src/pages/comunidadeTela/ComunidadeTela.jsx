@@ -28,10 +28,8 @@ function ComunidadeTela() {
     const [publicacaoSelecionada, setPublicacaoSelecionada] = useState(null);
     const [comunidade, setComunidade] = useState(null);
 
-    // Impede múltiplas requisições simultâneas de curtida
     const curtidasPendentes = useRef(new Set());
 
-    // Busca as informações da comunidade
     async function buscarDadosComunidade() {
         try {
             const response = await buscarComunidade(id);
@@ -44,7 +42,6 @@ function ComunidadeTela() {
         }
     }
 
-    // Busca as publicações da comunidade
     async function buscarPublicacoes() {
         try {
             const response = await buscarPublicacoesDaComunidade(id);
@@ -72,7 +69,6 @@ function ComunidadeTela() {
         }
     }
 
-    // Carrega os dados quando a comunidade muda
     useEffect(() => {
         setComunidade(null);
         setPublicacoes([]);
@@ -84,17 +80,14 @@ function ComunidadeTela() {
 
     }, [id]);
 
-    // Curtida otimista: atualiza a interface antes do backend
     async function handleCurtir(publicacaoId) {
 
-        // Evita cliques repetidos enquanto a requisição está pendente
         if (curtidasPendentes.current.has(publicacaoId)) {
             return;
         }
 
         curtidasPendentes.current.add(publicacaoId);
 
-        // Guarda o estado anterior para possível rollback
         const curtidaAnterior = Boolean(curtidas[publicacaoId]);
 
         const publicacaoAnterior = publicacoes.find(
@@ -104,16 +97,13 @@ function ComunidadeTela() {
         const quantidadeAnterior =
             Number(publicacaoAnterior?.total_curtidas) || 0;
 
-        // Calcula o novo estado da curtida
         const novoValor = !curtidaAnterior;
 
-        // Atualiza o coração instantaneamente
         setCurtidas((anteriores) => ({
             ...anteriores,
             [publicacaoId]: novoValor
         }));
 
-        // Atualiza o contador instantaneamente
         setPublicacoes((anteriores) =>
             anteriores.map((publicacao) => {
                 if (publicacao.id !== publicacaoId) {
@@ -133,7 +123,6 @@ function ComunidadeTela() {
         );
 
         try {
-            // Envia a requisição ao backend em segundo plano
             await curtirPublicacao(publicacaoId);
 
         } catch (erro) {
@@ -143,7 +132,6 @@ function ComunidadeTela() {
                 erro.response?.data || erro.message
             );
 
-            // ROLLBACK: desfaz a curtida caso a API falhe
             setCurtidas((anteriores) => ({
                 ...anteriores,
                 [publicacaoId]: curtidaAnterior
@@ -164,22 +152,18 @@ function ComunidadeTela() {
 
         } finally {
 
-            // Libera a publicação para novas curtidas
             curtidasPendentes.current.delete(publicacaoId);
         }
     }
 
-    // Abre o modal de exclusão
     function abrirModalApagar(publicacao) {
         setPublicacaoSelecionada(publicacao);
     }
 
-    // Fecha o modal de exclusão
     function fecharModalApagar() {
         setPublicacaoSelecionada(null);
     }
 
-    // Verifica se o usuário é criador da comunidade
     const ehCriadorComunidade =
         comunidade?.eh_criador === true;
 
@@ -188,7 +172,6 @@ function ComunidadeTela() {
 
             <div className="conteudo-comunidade">
 
-                {/* FEED DA COMUNIDADE */}
                 <main className="feed-comunidade">
 
                     {publicacoes.length === 0 ? (
@@ -198,11 +181,9 @@ function ComunidadeTela() {
                     ) : (
                         publicacoes.map((publicacao) => {
 
-                            // Verifica se é autor da publicação
                             const ehAutor =
                                 publicacao.eh_dono === true;
 
-                            // Autor ou criador podem excluir
                             const podeApagar =
                                 ehAutor || ehCriadorComunidade;
 
@@ -223,7 +204,6 @@ function ComunidadeTela() {
 
                 </main>
 
-                {/* LATERAL DA COMUNIDADE */}
                 <aside className="lateral-comunidade">
 
                     <CabecalhoComunidade />
@@ -232,7 +212,6 @@ function ComunidadeTela() {
 
             </div>
 
-            {/* BOTÃO FLUTUANTE DE VOLTAR PARA HOME */}
             <button
                 className="botao-home-comunidade"
                 type="button"
@@ -243,7 +222,6 @@ function ComunidadeTela() {
                 <FaHome />
             </button>
 
-            {/* BOTÃO FLUTUANTE DE PUBLICAÇÃO */}
             <button
                 className="botao-publicar-comunidade"
                 type="button"
@@ -254,7 +232,6 @@ function ComunidadeTela() {
                 <BsPlusLg />
             </button>
 
-            {/* MODAL PARA CRIAR PUBLICAÇÃO */}
             {modalAberto && (
                 <ModalPublicacao
                     onClose={() => setModalAberto(false)}
@@ -266,7 +243,6 @@ function ComunidadeTela() {
                 />
             )}
 
-            {/* MODAL PARA APAGAR PUBLICAÇÃO */}
             {publicacaoSelecionada && (
                 <ModalApagarPublicacao
                     publicacao={publicacaoSelecionada}

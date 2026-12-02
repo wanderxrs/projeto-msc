@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
@@ -33,12 +32,10 @@ function Perfil() {
     const [modalEditarAberto, setModalEditarAberto] = useState(false);
     const [usuarioLogadoId, setUsuarioLogadoId] = useState(null);
 
-    // Comunidades do usuário visualizado
     const [comunidadesPerfil, setComunidadesPerfil] = useState([]);
     const [carregandoComunidades, setCarregandoComunidades] = useState(true);
     const [erroComunidades, setErroComunidades] = useState("");
 
-    // BUSCAR PERFIL
     async function buscarPerfil() {
         setCarregando(true);
         setErro("");
@@ -67,7 +64,6 @@ function Perfil() {
         }
     }
 
-    // IDENTIFICAR USUÁRIO LOGADO
     async function buscarUsuarioLogado() {
         try {
             const resposta = await carregarPerfil();
@@ -80,7 +76,6 @@ function Perfil() {
         }
     }
 
-    // BUSCAR COMUNIDADES DO PERFIL
     async function buscarComunidadesPerfil() {
         setCarregandoComunidades(true);
         setErroComunidades("");
@@ -107,7 +102,6 @@ function Perfil() {
         }
     }
 
-    // CARREGAR DADOS AO MUDAR DE PERFIL
     useEffect(() => {
         setPerfil(null);
         setAbaAtiva("visao-geral");
@@ -119,7 +113,6 @@ function Perfil() {
         buscarComunidadesPerfil();
     }, [id]);
 
-    // CURTIR OU DESCURTIR PUBLICAÇÃO
     async function handleCurtir(publicacao_id) {
         try {
             await curtirPublicacao(publicacao_id);
@@ -157,25 +150,21 @@ function Perfil() {
         }
     }
 
-    // VERIFICAR SE O PERFIL É DO USUÁRIO LOGADO
     const perfilEhMeu =
         usuarioLogadoId !== null &&
         perfil?.usuario?.id != null &&
         Number(perfil.usuario.id) === usuarioLogadoId;
 
-    // ABRIR MODAL DE EXCLUSÃO
     function abrirModalApagar(publicacao) {
         if (!perfilEhMeu) return;
 
         setPublicacaoSelecionada(publicacao);
     }
 
-    // FECHAR MODAL DE EXCLUSÃO
     function fecharModalApagar() {
         setPublicacaoSelecionada(null);
     }
 
-    // ESTADOS DE CARREGAMENTO
     if (carregando) {
         return <p>Carregando perfil...</p>;
     }
@@ -212,7 +201,6 @@ function Perfil() {
 
             <main className="perfil-page">
 
-                {/* CABEÇALHO DO PERFIL */}
                 <section className="perfil-header">
 
                     <div
@@ -282,7 +270,6 @@ function Perfil() {
                     </div>
                 </section>
 
-                {/* NAVEGAÇÃO ENTRE ABAS */}
                 <nav className="perfil-abas">
 
                     <button
@@ -317,7 +304,6 @@ function Perfil() {
 
                 </nav>
 
-                {/* ABA: VISÃO GERAL */}
                 {abaAtiva === "visao-geral" && (
                     <section className="perfil-publicacoes">
 
@@ -349,7 +335,6 @@ function Perfil() {
                     </section>
                 )}
 
-                {/* ABA: COMUNIDADES */}
                 {abaAtiva === "comunidades" && (
                     <section className="perfil-conteudo-aba">
 
@@ -428,7 +413,6 @@ function Perfil() {
                     </section>
                 )}
 
-                {/* ABA: AVALIAÇÕES */}
                 {abaAtiva === "avaliacoes" && (
                     <section className="perfil-avaliacoes">
 
@@ -443,7 +427,6 @@ function Perfil() {
 
                                 {avaliacoes.map((avaliacao) => {
 
-                                    // LINK DO ÁLBUM NA DEEZER
                                     const urlAlbum =
                                         avaliacao.url ||
                                         (avaliacao.deezer_id
@@ -496,7 +479,6 @@ function Perfil() {
 
             </main>
 
-            {/* BOTÃO FLUTUANTE VOLTAR PARA HOME */}
             <button
                 type="button"
                 className="botao-voltar-home"
@@ -507,7 +489,6 @@ function Perfil() {
                 <FaHome />
             </button>
 
-            {/* MODAL DE EXCLUSÃO */}
             {publicacaoSelecionada && perfilEhMeu && (
                 <ModalApagarPublicacao
                     publicacao={publicacaoSelecionada}
@@ -519,7 +500,6 @@ function Perfil() {
                 />
             )}
 
-            {/* MODAL DE EDIÇÃO DO PERFIL */}
             {modalEditarAberto && perfilEhMeu && (
                 <ModalEditarPerfil
                     perfil={usuario}

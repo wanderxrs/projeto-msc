@@ -13,7 +13,6 @@ function ParticipandoComunidade() {
     const [carregando, setCarregando] = useState(true);
     const [erro, setErro] = useState("");
 
-    // BUSCAR COMUNIDADES DO PERFIL
     async function buscarComunidadesPerfil() {
         setCarregando(true);
         setErro("");
@@ -41,7 +40,6 @@ function ParticipandoComunidade() {
         }
     }
 
-    // CARREGAR COMUNIDADES AO MUDAR DE PERFIL
     useEffect(() => {
         buscarComunidadesPerfil();
     }, [id]);

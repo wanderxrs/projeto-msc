@@ -1,4 +1,3 @@
-
 import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 
@@ -24,13 +23,11 @@ function ModalMenu({
 }) {
     const navigate = useNavigate();
 
-    // ABRIR POLÍTICA DE PRIVACIDADE
     function abrirPoliticaPrivacidade() {
         onClose();
         navigate("/politica-de-privacidade");
     }
 
-    // ABRIR PÁGINA SOBRE O YRPLACE
     function abrirSobre() {
         onClose();
         navigate("/sobre");
@@ -42,16 +39,13 @@ function ModalMenu({
                 className="modal-menu"
                 onClick={(e) => e.stopPropagation()}
             >
-                {/* CABEÇALHO */}
                 <div className="menu-cabecalho">
                     <h2>Menu</h2>
                     <span>Configurações da conta</span>
                 </div>
 
-                {/* OPÇÕES */}
                 <div className="menu-opcoes">
 
-                    {/* ALTERNAR TEMA */}
                     <button
                         type="button"
                         className="item-menu botao-tema-menu"
@@ -86,7 +80,6 @@ function ModalMenu({
                         />
                     </button>
 
-                    {/* TROCAR SENHA */}
                     <button
                         type="button"
                         className="item-menu botao-trocar-senha"
@@ -112,7 +105,6 @@ function ModalMenu({
                         />
                     </button>
 
-                    {/* POLÍTICA DE PRIVACIDADE */}
                     <button
                         type="button"
                         className="item-menu botao-politica-menu"
@@ -138,7 +130,6 @@ function ModalMenu({
                         />
                     </button>
 
-                    {/* SOBRE O YRPLACE */}
                     <button
                         type="button"
                         className="item-menu botao-sobre-menu"
@@ -166,7 +157,6 @@ function ModalMenu({
 
                 </div>
 
-                {/* LOGOUT */}
                 <div className="menu-rodape">
                     <button
                         type="button"

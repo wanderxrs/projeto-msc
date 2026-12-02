@@ -12,10 +12,8 @@ function ModalApagarPublicacao({
         try {
             await apagarPublicacao(publicacao.id);
 
-            // Atualiza o feed da Home
             onPublicacaoApagada();
 
-            // Fecha o modal
             onClose();
         } catch (erro) {
             console.error(erro);

@@ -21,7 +21,6 @@ function Comentarios() {
     const [texto, setTexto] = useState("");
     const [comentarioSelecionado, setComentarioSelecionado] = useState(null);
 
-    // Controla o envio do comentário
     const [enviando, setEnviando] = useState(false);
 
     async function buscarComentarios() {
@@ -69,7 +68,6 @@ function Comentarios() {
         }
     }
 
-    // Abrir perfil do usuário que comentou
     function abrirPerfil(usuario_id) {
 
         if (!usuario_id) {
@@ -91,7 +89,6 @@ function Comentarios() {
     return (
         <div className="comentarios">
 
-            {/* BOTÃO FLUTUANTE DE VOLTAR PARA HOME */}
             <button
                 className="botao-home-comentarios"
                 type="button"

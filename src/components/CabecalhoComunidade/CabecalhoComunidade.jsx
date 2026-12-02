@@ -23,7 +23,6 @@ function CabecalhoComunidade({ onMembrosAtualizados }) {
     const ehCriador = comunidade?.eh_criador === true;
     const participando = comunidade?.participando === true;
 
-    // CARREGAR COMUNIDADE
     const carregarComunidade = async () => {
         try {
             const resposta = await buscarComunidade(id);
@@ -62,7 +61,6 @@ function CabecalhoComunidade({ onMembrosAtualizados }) {
 
     }, [id]);
 
-    // ENTRAR NA COMUNIDADE
     const handleEntrar = async () => {
 
         if (carregandoAcao) return;
@@ -112,7 +110,6 @@ function CabecalhoComunidade({ onMembrosAtualizados }) {
         }
     };
 
-    // SAIR DA COMUNIDADE
     const handleSair = async () => {
 
         if (carregandoAcao) return;
@@ -143,14 +140,12 @@ function CabecalhoComunidade({ onMembrosAtualizados }) {
         }
     };
 
-    // CARREGAMENTO
     if (!comunidade || Number(comunidade.id) !== Number(id)) {
         return <p>Carregando...</p>;
     }
 
     const totalMembros = Number(comunidade.total_membros) || 0;
 
-    // IMAGEM DA CAPA
     const capaUrl =
         comunidade.capa_url ||
         comunidade.imagem_url ||
@@ -158,8 +153,6 @@ function CabecalhoComunidade({ onMembrosAtualizados }) {
 
     return (
         <div className="informacoes-comunidade">
-
-            {/* CAPA */}
             <div
                 className="comunidade-capa"
                 style={
@@ -171,19 +164,14 @@ function CabecalhoComunidade({ onMembrosAtualizados }) {
                 }
             />
 
-            {/* IDENTIDADE DA COMUNIDADE */}
             <div className="comunidade-identidade">
-
-                {/* FOTO QUADRADA */}
                 <img
                     src={comunidade.imagem_url || "/avatar-padrao.png"}
                     alt={`Imagem da comunidade ${comunidade.nome}`}
                     className="imagem-comunidade"
                 />
 
-                {/* DADOS */}
                 <div className="dados-comunidade">
-
                     <h1>{comunidade.nome}</h1>
 
                     {comunidade.genero && (
@@ -192,9 +180,7 @@ function CabecalhoComunidade({ onMembrosAtualizados }) {
                         </p>
                     )}
 
-                    {/* TOTAL DE MEMBROS */}
                     <div className="comunidade-total-membros">
-
                         <HiUsers size={16} />
 
                         <span>
@@ -203,24 +189,18 @@ function CabecalhoComunidade({ onMembrosAtualizados }) {
                                 ? "membro"
                                 : "membros"}
                         </span>
-
                     </div>
 
-                    {/* DESCRIÇÃO */}
                     {comunidade.descricao && (
                         <p className="comunidade-descricao">
                             {comunidade.descricao}
                         </p>
                     )}
-
                 </div>
 
-                {/* BOTÕES DE AÇÃO */}
                 <div className="botoes-comunidade">
-
                     {!ehCriador && (
                         participando ? (
-
                             <button
                                 type="button"
                                 onClick={handleSair}
@@ -230,9 +210,7 @@ function CabecalhoComunidade({ onMembrosAtualizados }) {
                                     ? "Saindo..."
                                     : "Sair da comunidade"}
                             </button>
-
                         ) : (
-
                             <button
                                 type="button"
                                 onClick={handleEntrar}
@@ -242,19 +220,16 @@ function CabecalhoComunidade({ onMembrosAtualizados }) {
                                     ? "Entrando..."
                                     : "Entrar na comunidade"}
                             </button>
-
                         )
                     )}
 
                     {ehCriador && (
-
                         <button
                             type="button"
                             onClick={() => setModalParticipantesAberto(true)}
                         >
                             Gerenciar participantes
                         </button>
-
                     )}
 
                     {mensagem && (
@@ -262,22 +237,16 @@ function CabecalhoComunidade({ onMembrosAtualizados }) {
                             {mensagem}
                         </p>
                     )}
-
                 </div>
-
             </div>
 
-            {/* MODAL DE GERENCIAMENTO */}
             {modalParticipantesAberto && (
-
                 <ModalGerenciarParticipantes
                     comunidadeId={id}
                     onFechar={() => setModalParticipantesAberto(false)}
                     onMembrosAtualizados={carregarComunidade}
                 />
-
             )}
-
         </div>
     );
 }

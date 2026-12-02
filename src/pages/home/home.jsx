@@ -1,4 +1,3 @@
-
 import { useEffect, useState, useRef } from "react";
 import {
     carregarPublicacoes,
@@ -9,12 +8,10 @@ import {
 import "./home.css";
 import ComunidadesRecomendadas from "../../components/ComunidadesRecomendadas/ComunidadesRecomendadas";
 import PerfilComponente from "../../components/PerfilComponente/PerfilComponente";
-// Ícones
 import { FaUserGroup } from "react-icons/fa6";
 import { IoAdd } from "react-icons/io5";
 import { PiMusicNotesFill } from "react-icons/pi";
 import { ImHeadphones } from "react-icons/im";
-// Componentes e modais
 import Publicacao from "../../components/PublicaçãoComponente/Publicacao";
 import ModalApagarPublicacao from "../../modals/Publicacoes/ModalApagarPublicacao";
 import CriarComunidadeModal from "../../modals/Comunidade/criarComunidadeModal";
@@ -29,27 +26,17 @@ function Home() {
     const [abaAtiva, setAbaAtiva] = useState("descobrir");
     const [segueComunidades, setSegueComunidades] = useState(true);
     const [publicacaoSelecionada, setPublicacaoSelecionada] = useState(null);
-
-    // Impede múltiplas requisições simultâneas para a mesma publicação.
     const curtidasPendentes = useRef(new Set());
-
-    // Controla os painéis laterais no mobile.
     const [painelAberto, setPainelAberto] = useState(null);
 
-    // Foto de perfil do usuário logado.
-    const [fotoPerfil, setFotoPerfil] = useState(
-        "/avatar-padrao.png"
-    );
+    const [fotoPerfil, setFotoPerfil] = useState("/avatar-padrao.png");
 
-    // Carrega a foto de perfil do usuário na navbar.
     useEffect(() => {
         async function buscarPerfil() {
             try {
                 const resposta = await carregarPerfil();
 
-                setFotoPerfil(
-                    resposta.data.foto_url || "/avatar-padrao.png"
-                );
+                setFotoPerfil(resposta.data.foto_url || "/avatar-padrao.png");
             } catch (erro) {
                 console.error(
                     "Erro ao carregar foto de perfil:",
@@ -61,7 +48,6 @@ function Home() {
         buscarPerfil();
     }, []);
 
-    // Carrega as publicações da aba selecionada.
     async function buscarPublicacoes() {
         setCarregando(true);
         setErro("");
@@ -100,7 +86,6 @@ function Home() {
 
             setPublicacoes(lista);
 
-            // Recupera o estado das curtidas do backend.
             const estadoCurtidas = {};
 
             lista.forEach((publicacao) => {
@@ -125,12 +110,10 @@ function Home() {
         }
     }
 
-    // Atualiza o feed quando a aba muda.
     useEffect(() => {
         buscarPublicacoes();
     }, [abaAtiva]);
 
-    // Curtir ou descurtir uma publicação com Optimistic UI.
     async function handleCurtir(publicacao_id) {
 
         // Evita cliques repetidos enquanto a requisição está pendente.
@@ -153,7 +136,6 @@ function Home() {
             publicacaoAnterior?.total_curtidas
         ) || 0;
 
-        // Calcula o novo estado imediatamente.
         const novoEstadoCurtida = !curtidoAnterior;
 
         const novoTotalCurtidas = Math.max(
@@ -162,7 +144,6 @@ function Home() {
         );
 
     
-        // ATUALIZAÇÃO IMEDIATA NO FRONTEND
         
 
         setCurtidas((anteriores) => ({
@@ -183,9 +164,6 @@ function Home() {
             })
         );
 
-        // ==========================================
-        // 2. ENVIA A REQUISIÇÃO AO BACKEND
-        // ==========================================
 
         try {
             const resposta = await curtirPublicacao(publicacao_id);
@@ -195,7 +173,6 @@ function Home() {
                 total_curtidas
             } = resposta.data;
 
-            // Sincroniza com o resultado confirmado pelo backend.
             const curtidoConfirmado =
                 curtido ?? novoEstadoCurtida;
 
@@ -226,7 +203,6 @@ function Home() {
                 erro
             );
 
-            // RESTAURA O ESTADO ANTERIOR SE FALHAR
 
             setCurtidas((anteriores) => ({
                 ...anteriores,
@@ -251,28 +227,23 @@ function Home() {
             );
 
         } finally {
-            // Libera a publicação para uma nova curtida.
             curtidasPendentes.current.delete(publicacao_id);
         }
     }
 
-    // Abre o modal de exclusão.
     function abrirModalApagar(publicacao) {
         setPublicacaoSelecionada(publicacao);
     }
 
-    // Fecha o modal de exclusão.
     function fecharModalApagar() {
         setPublicacaoSelecionada(null);
     }
 
-    // Abre o modal de criar comunidade.
     function abrirModalCriarComunidade() {
         setPainelAberto(null);
         setModalCriarComunidadeAberto(true);
     }
 
-    // Fecha o modal de criar comunidade.
     function fecharModalCriarComunidade() {
         setModalCriarComunidadeAberto(false);
     }
@@ -281,7 +252,6 @@ function Home() {
         <>
             <div className="conteudo-principal">
 
-                {/* PAINEL DE COMUNIDADES */}
                 <div
                     className={`painel-lateral painel-comunidades ${
                         painelAberto === "comunidades"
@@ -304,7 +274,6 @@ function Home() {
                     <ComunidadesRecomendadas />
                 </div>
 
-                {/* FUNDO PARA FECHAR OS PAINÉIS */}
                 {painelAberto && (
                     <button
                         type="button"
@@ -314,10 +283,8 @@ function Home() {
                     />
                 )}
 
-                {/* CONTEÚDO CENTRAL */}
                 <main className="conteudo-central">
 
-                    {/* ABAS DO FEED */}
                     <div className="abas-feed">
 
                         <button
@@ -346,21 +313,18 @@ function Home() {
 
                     </div>
 
-                    {/* ERRO DE CURTIDA */}
                     {erroCurtida && (
                         <p className="mensagem-feed">
                             {erroCurtida}
                         </p>
                     )}
 
-                    {/* CARREGAMENTO */}
                     {carregando && (
                         <p className="mensagem-feed">
                             Carregando publicações...
                         </p>
                     )}
 
-                    {/* ERRO AO CARREGAR */}
                     {!carregando && erro && (
                         <div className="mensagem-feed">
 
@@ -376,7 +340,6 @@ function Home() {
                         </div>
                     )}
 
-                    {/* USUÁRIO AINDA NÃO SEGUE COMUNIDADES */}
                     {!carregando &&
                         !erro &&
                         abaAtiva === "seguindo" &&
@@ -405,7 +368,6 @@ function Home() {
                             </div>
                         )}
 
-                    {/* NÃO EXISTEM PUBLICAÇÕES NAS COMUNIDADES SEGUIDAS */}
                     {!carregando &&
                         !erro &&
                         abaAtiva === "seguindo" &&
@@ -422,7 +384,6 @@ function Home() {
                             </div>
                         )}
 
-                    {/* NÃO EXISTEM PUBLICAÇÕES PARA DESCOBRIR */}
                     {!carregando &&
                         !erro &&
                         abaAtiva === "descobrir" &&
@@ -433,7 +394,6 @@ function Home() {
                             </p>
                         )}
 
-                    {/* LISTA DE PUBLICAÇÕES */}
                     {!carregando && !erro && (
 
                         <div className="feed">
@@ -457,7 +417,6 @@ function Home() {
 
                 </main>
 
-                {/* PAINEL DE PERFIL */}
                 <div
                     className={`painel-lateral painel-perfil ${
                         painelAberto === "perfil"
@@ -480,10 +439,8 @@ function Home() {
                     <PerfilComponente />
                 </div>
 
-                {/* NAVBAR MOBILE INFERIOR */}
                 <nav className="navbar-mobile">
 
-                    {/* BOTÃO DE COMUNIDADES */}
                     <button
                         type="button"
                         className="botao-navbar-mobile botao-icone-navbar"
@@ -500,7 +457,6 @@ function Home() {
                         <FaUserGroup />
                     </button>
 
-                    {/* BOTÃO DE CRIAR COMUNIDADE */}
                     <button
                         type="button"
                         className="botao-navbar-mobile botao-icone-navbar"
@@ -511,7 +467,6 @@ function Home() {
                         <IoAdd />
                     </button>
 
-                    {/* BOTÃO DE PERFIL COM FOTO */}
                     <button
                         type="button"
                         className="botao-navbar-mobile botao-perfil-navbar"
@@ -539,13 +494,11 @@ function Home() {
 
             </div>
 
-            {/* MODAL DE CRIAR COMUNIDADE */}
             <CriarComunidadeModal
                 isOpen={modalCriarComunidadeAberto}
                 onClose={fecharModalCriarComunidade}
             />
 
-            {/* MODAL DE EXCLUSÃO */}
             {publicacaoSelecionada && (
 
                 <ModalApagarPublicacao

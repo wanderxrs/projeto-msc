@@ -11,7 +11,6 @@ export default function ModalArtistasEmAlta({ onFechar }) {
     const [carregando, setCarregando] = useState(true);
     const [erro, setErro] = useState("");
 
-    // Buscar artistas na API
     useEffect(() => {
         async function carregarArtistas() {
             try {
@@ -40,7 +39,6 @@ export default function ModalArtistasEmAlta({ onFechar }) {
                 aria-labelledby="titulo-artistas"
                 onClick={(evento) => evento.stopPropagation()}
             >
-                {/* CABEÇALHO */}
                 <header className="artistas-header">
                     <div className="artistas-titulo">
                         <span className="artistas-icone">
@@ -66,7 +64,6 @@ export default function ModalArtistasEmAlta({ onFechar }) {
                     </button>
                 </header>
 
-                {/* LISTA DE ARTISTAS */}
                 <div className="artistas-lista">
                     {carregando && (
                         <p className="artistas-mensagem">
@@ -123,7 +120,6 @@ export default function ModalArtistasEmAlta({ onFechar }) {
                         ))}
                 </div>
 
-                {/* RODAPÉ */}
                 <footer className="artistas-footer">
                     <span>Dados da Deezer</span>
                 </footer>

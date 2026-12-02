@@ -237,7 +237,6 @@ function AlbunsAvaliados() {
     return (
         <main className="albuns-avaliados">
 
-            {/* BOTÃO FLUTUANTE HOME */}
             <button
                 type="button"
                 className="botao-home-albuns"
